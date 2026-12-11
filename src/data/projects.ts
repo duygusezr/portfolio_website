@@ -134,7 +134,7 @@ export const projects: Project[] = [
     },
     period: { tr: 'Eki 2025 – Oca 2026', en: 'Oct 2025 – Jan 2026' },
     categories: ['ai'],
-    stack: ['Python', 'Tesseract OCR', 'ChromaDB', 'FastEmbed (BGE)', 'Llama.cpp', 'Gradio', 'Docker'],
+    stack: ['Python', 'Tesseract OCR', 'PyMuPDF', 'ChromaDB', 'FastEmbed (BGE)', 'Llama.cpp', 'Gradio', 'Docker'],
     role: [
       { tr: 'Türkçe PDF’lerden bağlama uygun cevap üreten, OCR destekli, çevrimdışı bir RAG sistemi geliştirdim.', en: 'Built an offline, OCR-enabled RAG system that produces context-grounded answers from Turkish PDFs.' },
       { tr: 'Tesseract, ChromaDB ve Gradio ile uçtan uca bir yapı kurdum; yerel, OpenAI uyumlu bir LLM sunucusuna bağladım.', en: 'Built the end-to-end pipeline with Tesseract, ChromaDB and Gradio, connected to a local OpenAI-compatible LLM server.' },
@@ -205,7 +205,7 @@ export const projects: Project[] = [
     },
     period: { tr: 'Eyl 2025 – Oca 2026', en: 'Sep 2025 – Jan 2026' },
     categories: ['xr', 'games'],
-    stack: ['Unity 6', 'C#', 'XR Interaction Toolkit', 'Meta Quest', 'Spatial audio'],
+    stack: ['Unity 6', 'C#', 'XR Interaction Toolkit', 'OpenXR', 'Meta Quest', 'Spatial audio'],
     role: [
       {
         tr: 'Deprem senaryosunu geliştirdim: kullanıcıyı adım adım yönlendiren sesli asistan, devrilme riski taşıyan eşyaları bulup sabitleme görevi, deprem çantası hazırlığı, “Çök – Kapan – Tutun” anı ve güvenli toplanma alanına tahliye.',
@@ -253,7 +253,7 @@ export const projects: Project[] = [
       { tr: 'Bir makinenin dijital ikizini oluşturup 3B modelini Unity’ye aktardım.', en: 'Created a machine’s digital twin and brought its 3D model into Unity.' },
       { tr: 'İSG eğitimleri ve sanal fabrika gezisi için VR tabanlı interaktif bir uygulama geliştirdim.', en: 'Built an interactive VR app for occupational-safety training and a virtual factory tour.' },
     ],
-    cover: { src: twinMachine, kind: 'scene', alt: { tr: 'VR’da plastik enjeksiyon makinesinin dijital ikizi; parçalar numaralı etiketlerle işaretli', en: 'Digital twin of the plastic injection machine in VR, with parts marked by numbered labels' } },
+    cover: { src: twinMachine, kind: 'scene', alt: { tr: 'Sanal fabrikada plastik enjeksiyon makinesinin dijital ikizi; parçaları numaralı etiketlerle işaretli, arkada depo rafları', en: 'Digital twin of the plastic injection machine in the virtual factory, parts marked with numbered labels and storage racks behind' } },
     gallery: [
       { src: twinFactory, kind: 'scene', alt: { tr: 'Sanal fabrika gezisi: üretim hattı ve robot hücresi', en: 'Virtual factory tour: production line and robot cell' } },
       { src: twinPpe, kind: 'scene', alt: { tr: 'Kişisel koruyucu donanım kullanımını adım adım anlatan eğitim panosu', en: 'Training board explaining personal protective equipment step by step' } },
@@ -346,18 +346,18 @@ export const projects: Project[] = [
     name: { tr: 'Görme Engelliler Rehberi', en: 'Accessibility Guide' },
     title: { tr: 'Görme Engelliler İçin Rehber Uygulaması', en: 'Guide App for Visually Impaired People' },
     short: {
-      tr: 'Tanımlı bir ilgi alanındaki nesneleri algılayıp sesli uyarı veren IoT tabanlı erişilebilirlik asistanı.',
-      en: 'An IoT accessibility assistant that detects objects in a region of interest and gives audible alerts.',
+      tr: 'YOLOv8 ile tanımlı bir ilgi alanındaki nesneleri gerçek zamanlı algılayıp sesli uyarı veren IoT tabanlı erişilebilirlik asistanı.',
+      en: 'An IoT accessibility assistant that uses YOLOv8 to detect objects in a region of interest in real time and give audible alerts.',
     },
     summary: {
-      tr: 'Görme engelli bireylerin güvenle hareket edebilmesine yardımcı olmak için tasarlanan, IoT tabanlı bir rehber asistan. Önceden tanımlanmış bir ilgi alanı (ROI) içindeki nesneleri gerçek zamanlı algılar ve olası tehlikeler için sesli uyarı verir.',
-      en: 'An IoT-based guide assistant designed to help visually impaired people move around safely. It detects objects within a predefined region of interest (ROI) in real time and gives audible alerts for potential hazards.',
+      tr: 'Görme engelli bireylerin güvenle hareket edebilmesine yardımcı olmak için tasarlanan, IoT tabanlı bir rehber asistan. YOLOv8 nesne algılama modeliyle kamera görüntüsündeki kişi ve nesneleri gerçek zamanlı algılar; önceden tanımlanmış ilgi alanına (ROI) giren olası tehlikeler için sesli uyarı verir.',
+      en: 'An IoT-based guide assistant designed to help visually impaired people move around safely. Using the YOLOv8 object-detection model, it detects people and objects in the camera feed in real time and gives audible alerts for potential hazards entering a predefined region of interest (ROI).',
     },
     period: { tr: 'Oca 2024 – Haz 2024', en: 'Jan 2024 – Jun 2024' },
     categories: ['ai'],
-    stack: ['IoT', 'Object detection', 'ROI', 'Text-to-speech alerts'],
+    stack: ['Python', 'YOLOv8', 'OpenCV', 'Object detection', 'ROI', 'IoT', 'Text-to-speech alerts'],
     role: [
-      { tr: 'Gerçek zamanlı nesne algılama (ROI) ve sesli uyarı sistemini geliştirdim.', en: 'Developed real-time object detection (ROI) and the audible alert system.' },
+      { tr: 'YOLOv8 ile gerçek zamanlı nesne algılama ve ROI tabanlı sesli uyarı sistemini geliştirdim.', en: 'Built real-time object detection with YOLOv8 and the ROI-based audible alert system.' },
       { tr: 'IoT tabanlı, erişilebilirlik odaklı bir rehber asistan tasarladım.', en: 'Designed an IoT-based, accessibility-focused guide assistant.' },
     ],
     cover: { src: guideRoi, kind: 'scene', alt: { tr: 'Yaya yolunda yeşil ve kırmızı ilgi alanı içinde yürüyen, “person” kutusuyla algılanmış kişi', en: 'A person detected with a “person” box while walking inside the green and red regions of interest on a footpath' } },

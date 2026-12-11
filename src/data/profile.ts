@@ -31,7 +31,7 @@ export const experience: Experience[] = [
     start: { tr: 'Kas 2026', en: 'Nov 2026' },
     current: true,
     points: [],
-    tags: ['Mobile', 'VR', 'Unity'],
+    tags: ['Flutter', 'VR', 'Unity'],
   },
   {
     org: 'TREX',
@@ -137,14 +137,14 @@ export const training = [
 ];
 
 export const toolbox: { group: L; items: string[] }[] = [
-  { group: { tr: 'Diller', en: 'Languages' }, items: ['Python', 'C#', 'C++', 'JavaScript', 'Node.js'] },
-  { group: { tr: 'Yapay zekâ & LLM', en: 'AI & LLM' }, items: ['LLM', 'RAG', 'NLP', 'TensorFlow', 'PyTorch', 'Scikit-learn', 'LangChain', 'ChromaDB'] },
-  { group: { tr: 'Görüntü işleme', en: 'Computer vision' }, items: ['Tesseract OCR', 'Object detection', 'ROI'] },
-  { group: { tr: 'Agent & otomasyon', en: 'Agents & automation' }, items: ['n8n', 'Tool use', 'Orchestrator / sub-agent', 'Prompt engineering', 'API integrations'] },
-  { group: { tr: 'Backend, web & mobil', en: 'Backend, web & mobile' }, items: ['FastAPI', '.NET', 'React', 'REST API', 'WebSocket', 'Mobile apps'] },
-  { group: { tr: 'XR & oyun', en: 'XR & games' }, items: ['Unity', 'Unreal Engine 5', 'XR Interaction Toolkit', 'Meta Quest 3', 'Physics-based interaction', 'Blender'] },
-  { group: { tr: 'Veri', en: 'Data' }, items: ['PostgreSQL', 'PostGIS'] },
-  { group: { tr: 'Araçlar & süreç', en: 'Tools & process' }, items: ['Docker', 'Git', 'GitHub', 'Agile', 'Scrum'] },
+  { group: { tr: 'Diller', en: 'Languages' }, items: ['Python', 'C#', 'C++', 'JavaScript', 'TypeScript', 'Dart', 'SQL'] },
+  { group: { tr: 'Yapay zekâ & LLM', en: 'AI & LLM' }, items: ['LLM', 'RAG', 'NLP', 'Gemini API', 'OpenAI API', 'Hugging Face Transformers', 'Diffusers', 'LangChain', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'ChromaDB', 'Llama.cpp'] },
+  { group: { tr: 'Görüntü işleme', en: 'Computer vision' }, items: ['YOLOv8', 'OpenCV', 'Object detection', 'ROI', 'Tesseract OCR', 'ArUco / AprilTag', 'Camera calibration', '6-DoF pose estimation'] },
+  { group: { tr: 'Konuşma & ses', en: 'Speech & voice' }, items: ['Whisper', 'ElevenLabs', 'Edge-TTS', 'gTTS', 'Web Speech API'] },
+  { group: { tr: 'Agent & otomasyon', en: 'Agents & automation' }, items: ['Tool calling', 'Multi-agent', 'Orchestrator / sub-agent', 'MCP', 'n8n', 'Prompt engineering', 'API integrations'] },
+  { group: { tr: 'Backend, web & mobil', en: 'Backend, web & mobile' }, items: ['FastAPI', '.NET / ASP.NET Core', 'Node.js', 'React', 'Flutter', 'REST API', 'WebSocket', 'Three.js', 'Gradio', 'Streamlit'] },
+  { group: { tr: 'XR & oyun', en: 'XR & games' }, items: ['Unity', 'Unreal Engine 5', 'XR Interaction Toolkit', 'OpenXR', 'Meta Quest 3', 'Physics-based interaction', 'Blender'] },
+  { group: { tr: 'Veri & araçlar', en: 'Data & tools' }, items: ['PostgreSQL', 'PostGIS', 'Pandas', 'Docker', 'Git', 'GitHub', 'Agile', 'Scrum'] },
 ];
 
 /** Areas of expertise. `projects` are project slugs; `evidence` are non-project facts (experience). */
@@ -158,7 +158,7 @@ export const disciplines: { id: string; name: L; blurb: L; projects: string[]; e
   {
     id: 'vision',
     name: { tr: 'Görüntü İşleme', en: 'Computer Vision' },
-    blurb: { tr: 'OCR ile belge okuma ve gerçek zamanlı nesne algılama.', en: 'Document reading with OCR and real-time object detection.' },
+    blurb: { tr: 'YOLOv8 ile gerçek zamanlı nesne algılama, OpenCV ile görüntü işleme ve Tesseract ile OCR.', en: 'Real-time object detection with YOLOv8, image processing with OpenCV and OCR with Tesseract.' },
     projects: ['rag-document-analyzer', 'visually-impaired-guide'],
   },
   {
@@ -170,7 +170,7 @@ export const disciplines: { id: string; name: L; blurb: L; projects: string[]; e
   {
     id: 'mobile',
     name: { tr: 'Mobil Geliştirme', en: 'Mobile Development' },
-    blurb: { tr: 'Gerçek kullanıcıya ulaşan mobil ürünler.', en: 'Mobile products that reach real users.' },
+    blurb: { tr: 'Flutter ile iOS ve Android uygulamaları.', en: 'iOS and Android apps with Flutter.' },
     projects: [],
   },
   {

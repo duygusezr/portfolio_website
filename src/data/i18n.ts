@@ -75,8 +75,8 @@ export const ui = {
     about: {
       kicker: 'Hakkımda',
       body: [
-        'Bursa Uludağ Üniversitesi Bilgisayar Mühendisliği mezunuyum. Kariyerimi yapay zekâ üzerine kuruyorum: LLM, RAG ve agent sistemleri geliştiriyor, yapay zekâ modelleri ve görüntü işleme (OCR, nesne algılama) üzerine çalışıyorum.',
-        'Aynı zamanda full-stack geliştiriciyim. FastAPI ve .NET ile backend servisleri, React ile web arayüzleri yazıyor, PostgreSQL ile veri katmanını kuruyor ve mobil uygulamalar geliştiriyorum. XR ve oyun projelerindeki deneyimimi de kullanıcıların gerçekten etkileşime girdiği ürünlere taşıyorum.',
+        'Bursa Uludağ Üniversitesi Bilgisayar Mühendisliği mezunuyum. Kariyerimi yapay zekâ üzerine kuruyorum: LLM, RAG ve agent sistemleri geliştiriyorum; YOLOv8 ve OpenCV ile görüntü işleme, Tesseract ile OCR, Whisper ve ElevenLabs ile konuşma tanıma ve ses sentezi üzerinde çalışıyorum. TensorFlow ve Scikit-learn ile makine öğrenmesi modelleri de eğittim.',
+        'Aynı zamanda full-stack geliştiriciyim. FastAPI ve .NET ile backend servisleri, React ve TypeScript ile web arayüzleri yazıyor, PostgreSQL ile veri katmanını kuruyor, Flutter ile mobil uygulamalar geliştiriyorum. XR ve oyun projelerindeki deneyimimi de kullanıcıların gerçekten etkileşime girdiği ürünlere taşıyorum.',
       ],
       languages: 'Diller',
       languagesValue: 'Türkçe (anadil) · İngilizce (ileri)',
@@ -187,8 +187,8 @@ export const ui = {
     about: {
       kicker: 'About',
       body: [
-        'I’m a Computer Engineering graduate of Bursa Uludağ University, building my career around AI: I develop LLM, RAG and agent systems and work on AI models and computer vision (OCR, object detection).',
-        'I’m also a full-stack developer. I write backend services with FastAPI and .NET, web interfaces with React, build the data layer on PostgreSQL and develop mobile apps. My XR and game experience goes into products people genuinely interact with.',
+        'I’m a Computer Engineering graduate of Bursa Uludağ University, building my career around AI: I develop LLM, RAG and agent systems, and work on computer vision with YOLOv8 and OpenCV, OCR with Tesseract, and speech recognition and synthesis with Whisper and ElevenLabs. I’ve also trained machine-learning models with TensorFlow and Scikit-learn.',
+        'I’m also a full-stack developer. I write backend services with FastAPI and .NET, web interfaces with React and TypeScript, build the data layer on PostgreSQL and develop mobile apps with Flutter. My XR and game experience goes into products people genuinely interact with.',
       ],
       languages: 'Languages',
       languagesValue: 'Turkish (native) · English (advanced)',
