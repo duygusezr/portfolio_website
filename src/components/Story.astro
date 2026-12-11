@@ -22,6 +22,7 @@ const s = ui[lang];
         <dl class="facts">
           <div><dt class="mono">{s.about.location}</dt><dd>{s.about.locationValue}</dd></div>
           <div><dt class="mono">{s.about.languages}</dt><dd>{s.about.languagesValue}</dd></div>
+          {education[0].gpa && <div><dt class="mono">{s.about.gpa}</dt><dd>{education[0].gpa}</dd></div>}
         </dl>
         <a class="btn" href={routes.cv(lang)} target="_blank" rel="noopener"><Icon name="download" /> {s.cvLong}</a>
       </div>
@@ -77,6 +78,7 @@ const s = ui[lang];
               <li>
                 <h3>{t(ed.school, lang)}</h3>
                 <p>{t(ed.degree, lang)}</p>
+                {ed.gpa && <p class="gpa">{s.recognition.gpa}: <strong>{ed.gpa}</strong></p>}
                 <p class="mono small">{t(ed.period, lang)}</p>
               </li>
             ))}
@@ -176,6 +178,7 @@ const s = ui[lang];
   .edu ul { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .edu h3, .train h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 4px; }
   .edu p { color: var(--fg-2); }
+  .edu .gpa strong { color: var(--pink); font-weight: 600; }
   .small { font-size: 0.68rem; color: var(--fg-3); margin-top: 6px; }
   .train { grid-column: 6 / -1; }
   .train ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }

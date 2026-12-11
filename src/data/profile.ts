@@ -86,6 +86,7 @@ export const education = [
     school: { tr: 'Bursa Uludağ Üniversitesi', en: 'Bursa Uludağ University' } as L,
     degree: { tr: 'Bilgisayar Mühendisliği', en: 'Computer Engineering' } as L,
     period: { tr: 'Eyl 2022 – Ağu 2026', en: 'Sep 2022 – Aug 2026' } as L,
+    gpa: '3.11',
   },
   {
     school: { tr: 'Özel Rasim Şahinkaya Fen Lisesi', en: 'Rasim Şahinkaya Science High School' } as L,

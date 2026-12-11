@@ -68,6 +68,7 @@ export const ui = {
       kicker: '04 — Başarılar & eğitim',
       award: 'Başarı',
       education: 'Eğitim',
+      gpa: 'Mezuniyet ortalaması',
       training: 'Eğitim & sertifikalar',
       certificate: 'Sertifika',
     },
@@ -82,6 +83,7 @@ export const ui = {
       languagesValue: 'Türkçe (anadil) · İngilizce (ileri)',
       location: 'Konum',
       locationValue: 'Nilüfer, Bursa',
+      gpa: 'Mezuniyet ortalaması',
     },
     contact: {
       kicker: 'İletişim',
@@ -180,6 +182,7 @@ export const ui = {
       kicker: '04 — Recognition & education',
       award: 'Award',
       education: 'Education',
+      gpa: 'Graduation GPA',
       training: 'Training & certificates',
       certificate: 'Certificate',
     },
@@ -194,6 +197,7 @@ export const ui = {
       languagesValue: 'Turkish (native) · English (advanced)',
       location: 'Location',
       locationValue: 'Nilüfer, Bursa, Türkiye',
+      gpa: 'Graduation GPA',
     },
     contact: {
       kicker: 'Contact',
