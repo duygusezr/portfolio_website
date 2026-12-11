@@ -1,15 +1,11 @@
 ---
 import Icon from './Icon.astro';
-import { ui, t, routes, type Lang } from '../data/i18n';
-import { experience, award } from '../data/profile';
-import { getProject } from '../data/projects';
+import { ui, type Lang } from '../data/i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tr = lang === 'tr';
 const h = ui[lang].hero;
-const now = experience[0];
-const latest = getProject('ela-avatar-assistant')!;
 const features = tr
   ? [
       { icon: 'spark', a: 'Yapay zekâ', b: 'LLM, RAG ve agent sistemleri' },
@@ -50,37 +46,6 @@ const features = tr
             <a class="btn btn--glass" href="#contact">{h.ctaContact}</a>
           </div>
         </div>
-
-        <aside class="board hero-in" style="--i:2" aria-label={tr ? 'Güncel durum' : 'Current status'}>
-          <div class="board-in glass">
-            <span class="handle" aria-hidden="true"></span>
-            <p class="board-top mono"><span class="pin" aria-hidden="true"></span>Nilüfer, Bursa · Türkiye</p>
-
-            <div class="slot glass">
-              <p class="slot-head"><span>{h.now}</span><span class="pill"><span class="dot" aria-hidden="true"></span>{tr ? 'Aktif' : 'Active'}</span></p>
-              <div class="slot-row">
-                <div><p class="cap">{t(now.start, lang)}</p><p class="big">XRealm</p></div>
-                <span class="gap" aria-hidden="true"></span>
-                <div class="r"><p class="cap">{tr ? 'Rol' : 'Role'}</p><p class="big sm">{t(now.role, lang)}</p></div>
-              </div>
-            </div>
-
-            <a class="slot glass" href={routes.project(lang, award.project)}>
-              <p class="slot-head"><span>{tr ? 'Başarı' : 'Award'}</span><span class="pill">★ {t(award.badge, lang)}</span></p>
-              <div class="slot-row">
-                <div><p class="cap">{t(award.date, lang)}</p><p class="big">TEKNOFEST</p></div>
-                <span class="gap" aria-hidden="true"></span>
-                <div class="r"><p class="cap">{tr ? 'Yarışma' : 'Track'}</p><p class="big sm">{tr ? 'Türkçe NLP' : 'Turkish NLP'}</p></div>
-              </div>
-            </a>
-
-            <a class="slot glass" href={routes.project(lang, latest.slug)}>
-              <p class="slot-head"><span>{tr ? 'Son proje' : 'Latest project'}</span><Icon name="arrow-ne" size={14} /></p>
-              <p class="big sm">{t(latest.name, lang)}</p>
-              <p class="cap">{latest.stack.slice(0, 3).join(' · ')}</p>
-            </a>
-          </div>
-        </aside>
       </div>
 
       <ul class="features wrap hero-in" style="--i:4">
@@ -133,7 +98,7 @@ const features = tr
     align-items: end;
     flex: 1;
   }
-  .copy { grid-column: 1 / span 7; padding-bottom: clamp(16px, 3vh, 40px); }
+  .copy { grid-column: 1 / span 8; padding-bottom: clamp(16px, 3vh, 40px); }
   .kicker { color: var(--fg-2); }
   .kicker::before { background: var(--white); box-shadow: 0 0 0 4px rgb(252 255 255 / 0.2); }
   .title {
@@ -144,23 +109,6 @@ const features = tr
   }
   .lead { margin-bottom: 32px; }
   .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
-
-  /* Glass status board */
-  .board { grid-column: 9 / -1; align-self: center; justify-self: end; width: 100%; max-width: 380px; }
-  .board-in { position: relative; border-radius: 26px; padding: 16px; display: grid; gap: 10px; }
-  .board-top { display: flex; align-items: center; gap: 8px; color: var(--fg-2); font-size: 0.66rem; padding: 4px 6px 6px; }
-  .pin { width: 8px; height: 8px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 1.5px solid currentColor; }
-  .handle { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); width: 44px; height: 4px; border-radius: 4px; background: rgb(252 255 255 / 0.7); }
-  .slot { display: block; border-radius: 18px; padding: 14px 16px; transition: background 0.3s, transform 0.4s var(--ease-out); }
-  a.slot:hover { background: var(--glass-strong); transform: translateY(-2px); }
-  .slot-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--fg-2); margin-bottom: 8px; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; padding: 3px 9px; border-radius: 999px; background: rgb(252 255 255 / 0.16); color: var(--fg); }
-  .slot-row { display: flex; align-items: flex-end; gap: 12px; }
-  .slot-row .r { text-align: right; }
-  .gap { flex: 1; height: 1px; margin-bottom: 10px; background: linear-gradient(90deg, transparent, rgb(252 255 255 / 0.5), transparent); }
-  .cap { font-size: 0.7rem; color: var(--fg-3); }
-  .big { font-size: 1.35rem; font-weight: 400; letter-spacing: -0.03em; line-height: 1.15; }
-  .big.sm { font-size: 1.05rem; }
 
   /* Feature strip */
   .features {
@@ -181,23 +129,18 @@ const features = tr
   @keyframes heroIn { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } }
 
   @media (max-width: 1100px) {
-    .board { grid-column: 8 / -1; }
+    .copy { grid-column: 1 / span 10; }
     .features { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; }
     .features li:nth-child(4) { padding-left: 0; border-left: 0; }
   }
   @media (max-width: 860px) {
     .hero { padding: 6px 6px 0; }
     .grid { grid-template-columns: 1fr; }
-    .copy, .board { grid-column: 1 / -1; }
-    .board { justify-self: stretch; max-width: none; margin-bottom: 8px; }
-    .board-in { grid-template-columns: 1fr 1fr; }
-    .board-top, .board-in > div.slot { grid-column: 1 / -1; }
+    .copy { grid-column: 1 / -1; }
     .panel { min-height: 0; }
     .l3 { left: 30%; width: 60%; }
   }
   @media (max-width: 560px) {
-    .board-in { grid-template-columns: 1fr; }
-    .board-in > a.slot:last-child { display: none; }
     .features { grid-template-columns: 1fr 1fr; gap: 16px; }
     .features li, .features li + li { padding: 0; border: 0; }
     .features li:nth-child(5) { display: none; }
