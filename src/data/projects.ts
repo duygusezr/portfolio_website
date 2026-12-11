@@ -15,15 +15,25 @@ import teaPour from '../assets/projects/golden-hour-tea-pour.png';
 import teaClay from '../assets/projects/golden-hour-tea-clay.png';
 import mushroom from '../assets/projects/stylized-mushroom.png';
 import injection from '../assets/projects/injection-machine.jpg';
+import guideRoi from '../assets/projects/guide-roi.jpg';
+import guideApproach from '../assets/projects/guide-approach.jpg';
+import guideWalkway from '../assets/projects/guide-walkway.jpg';
+import guideClose from '../assets/projects/guide-close.jpg';
+import guidePark from '../assets/projects/guide-park.jpg';
+import twinMachine from '../assets/projects/twin-machine.jpg';
+import twinFactory from '../assets/projects/twin-factory.jpg';
+import twinPpe from '../assets/projects/twin-ppe-guide.jpg';
+import twinTasks from '../assets/projects/twin-tasks.jpg';
+import twinMold from '../assets/projects/twin-mold-zone.jpg';
 
 export type Category = 'ai' | 'xr' | 'games' | '3d' | 'fullstack';
 
 export const categories: { id: Category; label: L }[] = [
   { id: 'ai', label: { tr: 'Yapay Zekâ', en: 'AI' } },
+  { id: 'fullstack', label: { tr: 'Full-Stack', en: 'Full-Stack' } },
   { id: 'xr', label: { tr: 'XR & Simülasyon', en: 'XR & Simulation' } },
   { id: 'games', label: { tr: 'Oyun', en: 'Games' } },
   { id: '3d', label: { tr: '3B', en: '3D' } },
-  { id: 'fullstack', label: { tr: 'Full-Stack', en: 'Full-Stack' } },
 ];
 
 export type Shot = { src: ImageMetadata; alt: L; kind?: 'ui' | 'scene' };
@@ -110,9 +120,37 @@ export const projects: Project[] = [
     links: [gh('Bus-Ticket-Booking-Agent')],
   },
   {
+    slug: 'rag-document-analyzer',
+    name: { tr: 'RAG Doküman Asistanı', en: 'RAG Document Assistant' },
+    featured: true,
+    title: { tr: 'Doğal Dil Tabanlı Doküman Analiz Sistemi (RAG)', en: 'Offline Document Analysis Assistant (RAG)' },
+    short: {
+      tr: 'Türkçe PDF’leri OCR ile okuyup soruları belgeye sadık kalarak yanıtlayan çevrimdışı RAG asistanı.',
+      en: 'An offline RAG assistant that reads Turkish PDFs with OCR and answers questions faithfully to the document.',
+    },
+    summary: {
+      tr: 'Tamamen yerel çalışan, yapay zekâ destekli bir doküman analiz sistemi. Türkçe PDF’leri — taranmış olanlar dahil — OCR ile metne çevirir, anlamsal parçalara bölerek vektör veritabanına indeksler ve soruları doküman içeriğine sadık kalarak yanıtlar. İnternet gerektirmez; veriler makineden çıkmaz.',
+      en: 'A fully local, AI-powered document analysis system. It converts Turkish PDFs — scanned ones included — to text with OCR, splits them into semantic chunks, indexes them in a vector database and answers questions faithfully to the content. No internet required; data never leaves the machine.',
+    },
+    period: { tr: 'Eki 2025 – Oca 2026', en: 'Oct 2025 – Jan 2026' },
+    categories: ['ai'],
+    stack: ['Python', 'Tesseract OCR', 'ChromaDB', 'FastEmbed (BGE)', 'Llama.cpp', 'Gradio', 'Docker'],
+    role: [
+      { tr: 'Türkçe PDF’lerden bağlama uygun cevap üreten, OCR destekli, çevrimdışı bir RAG sistemi geliştirdim.', en: 'Built an offline, OCR-enabled RAG system that produces context-grounded answers from Turkish PDFs.' },
+      { tr: 'Tesseract, ChromaDB ve Gradio ile uçtan uca bir yapı kurdum; yerel, OpenAI uyumlu bir LLM sunucusuna bağladım.', en: 'Built the end-to-end pipeline with Tesseract, ChromaDB and Gradio, connected to a local OpenAI-compatible LLM server.' },
+      { tr: 'Cevabın hangi kaynaklardan ve hangi benzerlik skorlarıyla üretildiğini gösteren bir debug modu ve otomatik özetleme ekledim.', en: 'Added a debug mode that shows which sources and similarity scores an answer came from, plus automatic summarization.' },
+    ],
+    highlights: [
+      { value: 'Offline', label: { tr: 'yerel çalışma — veriler makinede kalır', en: 'local — data stays on the machine' } },
+      { value: 'OCR', label: { tr: 'taranmış PDF desteği', en: 'scanned PDF support' } },
+    ],
+    cover: { src: rag, kind: 'ui', alt: { tr: 'RAG uygulamasının Gradio arayüzü', en: 'Gradio interface of the RAG app' } },
+    video: { type: 'youtube', id: 'gpgWwUZe2bg' },
+    links: [gh('dogal-dil-tabanli-dokuman-analiz-sistemi'), yt('gpgWwUZe2bg')],
+  },
+  {
     slug: 'teknofest-autonomous-assistant',
     name: { tr: 'Otonom Müşteri Asistanı', en: 'Autonomous Assistant' },
-    featured: true,
     title: { tr: 'Otonom Müşteri Asistanı', en: 'Autonomous Customer Assistant' },
     short: {
       tr: 'Fatura analizi, paket değişimi ve ödemeyi kendi başına yürüten LLM tabanlı çağrı merkezi asistanı.',
@@ -158,12 +196,12 @@ export const projects: Project[] = [
       en: 'A VR training simulation that teaches safe behaviour through earthquake, fire and flood scenarios.',
     },
     summary: {
-      tr: 'Kullanıcıların afet anında doğru davranışları risk almadan, güvenli bir sanal ortamda deneyimleyerek öğrenmesini amaçlayan VR simülasyonu. Üç kişilik ekipte her senaryoyu farklı bir üye geliştirdi; deprem senaryosu bana ait.',
-      en: 'A VR simulation that lets people learn the right behaviour during disasters by experiencing it safely in a virtual space. In a team of three, each member built one scenario — the earthquake scenario is mine.',
+      tr: 'Kullanıcıların afet anında doğru davranışları risk almadan, güvenli bir sanal ortamda deneyimleyerek öğrenmesini amaçlayan VR simülasyonu. Projede deprem senaryosunu geliştirdim.',
+      en: 'A VR simulation that lets people learn the right behaviour during disasters by experiencing it safely in a virtual space. I built the earthquake scenario.',
     },
     context: {
-      tr: 'Bursa Uludağ Üniversitesi · Sanal ve Artırılmış Gerçeklik dersi · 3 kişilik ekip',
-      en: 'Bursa Uludağ University · Virtual & Augmented Reality course · team of 3',
+      tr: 'Bursa Uludağ Üniversitesi · Sanal ve Artırılmış Gerçeklik dersi',
+      en: 'Bursa Uludağ University · Virtual & Augmented Reality course',
     },
     period: { tr: 'Eyl 2025 – Oca 2026', en: 'Sep 2025 – Jan 2026' },
     categories: ['xr', 'games'],
@@ -215,36 +253,14 @@ export const projects: Project[] = [
       { tr: 'Bir makinenin dijital ikizini oluşturup 3B modelini Unity’ye aktardım.', en: 'Created a machine’s digital twin and brought its 3D model into Unity.' },
       { tr: 'İSG eğitimleri ve sanal fabrika gezisi için VR tabanlı interaktif bir uygulama geliştirdim.', en: 'Built an interactive VR app for occupational-safety training and a virtual factory tour.' },
     ],
-    motif: 'twin',
+    cover: { src: twinMachine, kind: 'scene', alt: { tr: 'VR’da plastik enjeksiyon makinesinin dijital ikizi; parçalar numaralı etiketlerle işaretli', en: 'Digital twin of the plastic injection machine in VR, with parts marked by numbered labels' } },
+    gallery: [
+      { src: twinFactory, kind: 'scene', alt: { tr: 'Sanal fabrika gezisi: üretim hattı ve robot hücresi', en: 'Virtual factory tour: production line and robot cell' } },
+      { src: twinPpe, kind: 'scene', alt: { tr: 'Kişisel koruyucu donanım kullanımını adım adım anlatan eğitim panosu', en: 'Training board explaining personal protective equipment step by step' } },
+      { src: twinTasks, kind: 'scene', alt: { tr: 'Elde tutulan tablette İSG görev listesi: baret, gözlük, kulak koruyucu, yelek', en: 'Handheld tablet with the safety task list: helmet, goggles, ear protection, vest' } },
+      { src: twinMold, kind: 'scene', alt: { tr: 'Makinenin kalıp ve kilitleme bölgesini anlatan bilgi kartı', en: 'Info card explaining the machine’s mould and clamping zone' } },
+    ],
     links: [],
-  },
-  {
-    slug: 'rag-document-analyzer',
-    name: { tr: 'RAG Doküman Asistanı', en: 'RAG Document Assistant' },
-    title: { tr: 'Doğal Dil Tabanlı Doküman Analiz Sistemi (RAG)', en: 'Offline Document Analysis Assistant (RAG)' },
-    short: {
-      tr: 'Türkçe PDF’leri OCR ile okuyup soruları belgeye sadık kalarak yanıtlayan çevrimdışı RAG asistanı.',
-      en: 'An offline RAG assistant that reads Turkish PDFs with OCR and answers questions faithfully to the document.',
-    },
-    summary: {
-      tr: 'Tamamen yerel çalışan, yapay zekâ destekli bir doküman analiz sistemi. Türkçe PDF’leri — taranmış olanlar dahil — OCR ile metne çevirir, anlamsal parçalara bölerek vektör veritabanına indeksler ve soruları doküman içeriğine sadık kalarak yanıtlar. İnternet gerektirmez; veriler makineden çıkmaz.',
-      en: 'A fully local, AI-powered document analysis system. It converts Turkish PDFs — scanned ones included — to text with OCR, splits them into semantic chunks, indexes them in a vector database and answers questions faithfully to the content. No internet required; data never leaves the machine.',
-    },
-    period: { tr: 'Eki 2025 – Oca 2026', en: 'Oct 2025 – Jan 2026' },
-    categories: ['ai'],
-    stack: ['Python', 'Tesseract OCR', 'ChromaDB', 'FastEmbed (BGE)', 'Llama.cpp', 'Gradio', 'Docker'],
-    role: [
-      { tr: 'Türkçe PDF’lerden bağlama uygun cevap üreten, OCR destekli, çevrimdışı bir RAG sistemi geliştirdim.', en: 'Built an offline, OCR-enabled RAG system that produces context-grounded answers from Turkish PDFs.' },
-      { tr: 'Tesseract, ChromaDB ve Gradio ile uçtan uca bir yapı kurdum; yerel, OpenAI uyumlu bir LLM sunucusuna bağladım.', en: 'Built the end-to-end pipeline with Tesseract, ChromaDB and Gradio, connected to a local OpenAI-compatible LLM server.' },
-      { tr: 'Cevabın hangi kaynaklardan ve hangi benzerlik skorlarıyla üretildiğini gösteren bir debug modu ve otomatik özetleme ekledim.', en: 'Added a debug mode that shows which sources and similarity scores an answer came from, plus automatic summarization.' },
-    ],
-    highlights: [
-      { value: 'Offline', label: { tr: 'yerel çalışma — veriler makinede kalır', en: 'local — data stays on the machine' } },
-      { value: 'OCR', label: { tr: 'taranmış PDF desteği', en: 'scanned PDF support' } },
-    ],
-    cover: { src: rag, kind: 'ui', alt: { tr: 'RAG uygulamasının Gradio arayüzü', en: 'Gradio interface of the RAG app' } },
-    video: { type: 'youtube', id: 'gpgWwUZe2bg' },
-    links: [gh('dogal-dil-tabanli-dokuman-analiz-sistemi'), yt('gpgWwUZe2bg')],
   },
   {
     slug: 'uav-flight-logbook',
@@ -296,6 +312,7 @@ export const projects: Project[] = [
   {
     slug: 'brewing-bad',
     name: { tr: 'Brewing Bad', en: 'Brewing Bad' },
+    featured: true,
     title: { tr: 'Brewing Bad — Kafe Simülasyonu', en: 'Brewing Bad — Café Simulation' },
     short: {
       tr: 'Her sipariş için 60 saniyenin olduğu, fizik tabanlı bir kafe simülasyon oyunu.',
@@ -325,9 +342,36 @@ export const projects: Project[] = [
     links: [gh('BrewingBadGame'), { kind: 'itch', href: 'https://duygusezrr.itch.io/brewing-bad', label: { tr: 'itch.io’da oyna', en: 'Play on itch.io' } }],
   },
   {
+    slug: 'visually-impaired-guide',
+    name: { tr: 'Görme Engelliler Rehberi', en: 'Accessibility Guide' },
+    title: { tr: 'Görme Engelliler İçin Rehber Uygulaması', en: 'Guide App for Visually Impaired People' },
+    short: {
+      tr: 'Tanımlı bir ilgi alanındaki nesneleri algılayıp sesli uyarı veren IoT tabanlı erişilebilirlik asistanı.',
+      en: 'An IoT accessibility assistant that detects objects in a region of interest and gives audible alerts.',
+    },
+    summary: {
+      tr: 'Görme engelli bireylerin güvenle hareket edebilmesine yardımcı olmak için tasarlanan, IoT tabanlı bir rehber asistan. Önceden tanımlanmış bir ilgi alanı (ROI) içindeki nesneleri gerçek zamanlı algılar ve olası tehlikeler için sesli uyarı verir.',
+      en: 'An IoT-based guide assistant designed to help visually impaired people move around safely. It detects objects within a predefined region of interest (ROI) in real time and gives audible alerts for potential hazards.',
+    },
+    period: { tr: 'Oca 2024 – Haz 2024', en: 'Jan 2024 – Jun 2024' },
+    categories: ['ai'],
+    stack: ['IoT', 'Object detection', 'ROI', 'Text-to-speech alerts'],
+    role: [
+      { tr: 'Gerçek zamanlı nesne algılama (ROI) ve sesli uyarı sistemini geliştirdim.', en: 'Developed real-time object detection (ROI) and the audible alert system.' },
+      { tr: 'IoT tabanlı, erişilebilirlik odaklı bir rehber asistan tasarladım.', en: 'Designed an IoT-based, accessibility-focused guide assistant.' },
+    ],
+    cover: { src: guideRoi, kind: 'scene', alt: { tr: 'Yaya yolunda yeşil ve kırmızı ilgi alanı içinde yürüyen, “person” kutusuyla algılanmış kişi', en: 'A person detected with a “person” box while walking inside the green and red regions of interest on a footpath' } },
+    gallery: [
+      { src: guideApproach, kind: 'scene', alt: { tr: 'Karşıdan gelen kişi algılanıyor; ilgi alanına girmek üzere', en: 'An approaching person is detected just before entering the region of interest' } },
+      { src: guideWalkway, kind: 'scene', alt: { tr: 'Ağaçlı yolda telefonuna bakarak yürüyen kişi ilgi alanının içinde algılanıyor', en: 'A person looking at their phone is detected inside the region of interest on a tree-lined path' } },
+      { src: guideClose, kind: 'scene', alt: { tr: 'Kameranın hemen yanından geçen kişi büyük bir algılama kutusuyla işaretleniyor', en: 'A person passing right next to the camera is marked with a large detection box' } },
+      { src: guidePark, kind: 'scene', alt: { tr: 'Parkta aynı anda birden çok kişi algılanıyor', en: 'Several people detected at once in a park' } },
+    ],
+    links: [gh('Guide-application-for-visually-impaired-individuals-')],
+  },
+  {
     slug: 'golden-hour-tea',
     name: { tr: 'Golden Hour Tea', en: 'Golden Hour Tea' },
-    featured: true,
     title: { tr: 'Golden Hour Tea', en: 'Golden Hour Tea' },
     short: {
       tr: 'Modellemeden akışkan simülasyonuna ve ses tasarımına, tek başıma ürettiğim ilk 3B projem.',
@@ -401,28 +445,6 @@ export const projects: Project[] = [
     ],
     cover: { src: mushroom, kind: 'scene', alt: { tr: 'Kırmızı başlıklı, beyaz benekli stilize mantar', en: 'Stylized mushroom with a red, white-spotted cap' } },
     links: [{ kind: 'artstation', href: 'https://www.artstation.com/artwork/nJoWPK', label: { tr: 'ArtStation’da gör', en: 'View on ArtStation' } }],
-  },
-  {
-    slug: 'visually-impaired-guide',
-    name: { tr: 'Görme Engelliler Rehberi', en: 'Accessibility Guide' },
-    title: { tr: 'Görme Engelliler İçin Rehber Uygulaması', en: 'Guide App for Visually Impaired People' },
-    short: {
-      tr: 'Tanımlı bir ilgi alanındaki nesneleri algılayıp sesli uyarı veren IoT tabanlı erişilebilirlik asistanı.',
-      en: 'An IoT accessibility assistant that detects objects in a region of interest and gives audible alerts.',
-    },
-    summary: {
-      tr: 'Görme engelli bireylerin güvenle hareket edebilmesine yardımcı olmak için tasarlanan, IoT tabanlı bir rehber asistan. Önceden tanımlanmış bir ilgi alanı (ROI) içindeki nesneleri gerçek zamanlı algılar ve olası tehlikeler için sesli uyarı verir.',
-      en: 'An IoT-based guide assistant designed to help visually impaired people move around safely. It detects objects within a predefined region of interest (ROI) in real time and gives audible alerts for potential hazards.',
-    },
-    period: { tr: 'Oca 2024 – Haz 2024', en: 'Jan 2024 – Jun 2024' },
-    categories: ['ai'],
-    stack: ['IoT', 'Object detection', 'ROI', 'Text-to-speech alerts'],
-    role: [
-      { tr: 'Gerçek zamanlı nesne algılama (ROI) ve sesli uyarı sistemini geliştirdim.', en: 'Developed real-time object detection (ROI) and the audible alert system.' },
-      { tr: 'IoT tabanlı, erişilebilirlik odaklı bir rehber asistan tasarladım.', en: 'Designed an IoT-based, accessibility-focused guide assistant.' },
-    ],
-    motif: 'radar',
-    links: [gh('Guide-application-for-visually-impaired-individuals-')],
   },
 ];
 

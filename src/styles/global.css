@@ -172,6 +172,7 @@ ul, ol { padding: 0; list-style: none; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--fg);
+  width: fit-content;
   padding: 6px 14px 6px 10px;
   border-radius: 999px;
   background: var(--pink-soft);

@@ -29,7 +29,7 @@ export const ui = {
       titleC: 'akıllı',
       titleD: 'dünyalar inşa ediyorum.',
       lead:
-        'Yapay zekâ asistanlarından VR eğitim simülasyonlarına, dijital ikizlerden oyunlara kadar; fikirden çalışan ürüne uzanan yazılım sistemleri geliştiriyorum.',
+        'Yapay zekâ odaklı bir full-stack geliştiriciyim. LLM ve RAG sistemlerinden görüntü işlemeye, backend servislerinden mobil uygulamalara kadar; fikirden çalışan ürüne uzanan yazılımlar geliştiriyorum.',
       now: 'Şu an',
       nowText: 'XRealm’de Software Developer',
       ctaWork: 'Çalışmalarımı gör',
@@ -75,8 +75,8 @@ export const ui = {
     about: {
       kicker: 'Hakkımda',
       body: [
-        'Bursa Uludağ Üniversitesi Bilgisayar Mühendisliği mezunuyum. Yapay zekâ, XR ve oyun teknolojilerinin kesiştiği noktada; kullanıcıların gerçekten etkileşime girdiği sistemler kuruyorum.',
-        'Bir LLM asistanının backend doğrulamasından bir VR sahnesindeki fizik etkileşimine, bir Blender modelinin üçgen bütçesinden bir topluluğun sponsorluk görüşmesine kadar; ürünün her katmanıyla ilgileniyorum.',
+        'Bursa Uludağ Üniversitesi Bilgisayar Mühendisliği mezunuyum. Kariyerimi yapay zekâ üzerine kuruyorum: LLM, RAG ve agent sistemleri geliştiriyor, yapay zekâ modelleri ve görüntü işleme (OCR, nesne algılama) üzerine çalışıyorum.',
+        'Aynı zamanda full-stack geliştiriciyim. FastAPI ve .NET ile backend servisleri, React ile web arayüzleri yazıyor, PostgreSQL ile veri katmanını kuruyor ve mobil uygulamalar geliştiriyorum. XR ve oyun projelerindeki deneyimimi de kullanıcıların gerçekten etkileşime girdiği ürünlere taşıyorum.',
       ],
       languages: 'Diller',
       languagesValue: 'Türkçe (anadil) · İngilizce (ileri)',
@@ -87,12 +87,12 @@ export const ui = {
       kicker: 'İletişim',
       title: 'Birlikte bir şey',
       titleEm: 'inşa edelim.',
-      lead: 'Yapay zekâ, XR, oyun ya da dijital ikiz projeleri için; iş birliği ve fırsatlar hakkında konuşmaya her zaman açığım.',
+      lead: 'Yapay zekâ, görüntü işleme, full-stack, mobil ya da XR projeleri için; iş birliği ve fırsatlar hakkında konuşmaya her zaman açığım.',
       email: 'E-posta gönder',
       copy: 'Adresi kopyala',
       copied: 'Kopyalandı',
     },
-    footer: { rights: 'Tüm hakları saklıdır.', built: 'Astro ile elle tasarlandı ve kodlandı.', top: 'Başa dön' },
+    footer: { rights: 'Tüm hakları saklıdır.', top: 'Başa dön' },
     project: {
       back: 'Tüm çalışmalar',
       overview: 'Genel bakış',
@@ -141,7 +141,7 @@ export const ui = {
       titleC: 'intelligent',
       titleD: 'worlds.',
       lead:
-        'From AI assistants to VR training simulations, from digital twins to games — I engineer software systems that go from idea to working product.',
+        'I’m an AI-focused full-stack developer. From LLM and RAG systems to computer vision, from backend services to mobile apps — I build software that goes from idea to working product.',
       now: 'Now',
       nowText: 'Software Developer at XRealm',
       ctaWork: 'See my work',
@@ -187,8 +187,8 @@ export const ui = {
     about: {
       kicker: 'About',
       body: [
-        'I’m a Computer Engineering graduate of Bursa Uludağ University. I build systems people actually interact with, at the intersection of AI, XR and game technology.',
-        'From backend validation of an LLM assistant to physics interactions in a VR scene, from the triangle budget of a Blender model to sponsorship talks for a community — I care about every layer of a product.',
+        'I’m a Computer Engineering graduate of Bursa Uludağ University, building my career around AI: I develop LLM, RAG and agent systems and work on AI models and computer vision (OCR, object detection).',
+        'I’m also a full-stack developer. I write backend services with FastAPI and .NET, web interfaces with React, build the data layer on PostgreSQL and develop mobile apps. My XR and game experience goes into products people genuinely interact with.',
       ],
       languages: 'Languages',
       languagesValue: 'Turkish (native) · English (advanced)',
@@ -199,12 +199,12 @@ export const ui = {
       kicker: 'Contact',
       title: 'Let’s build',
       titleEm: 'something together.',
-      lead: 'Always open to talk about AI, XR, game or digital-twin projects, collaborations and opportunities.',
+      lead: 'Always open to talk about AI, computer vision, full-stack, mobile or XR projects, collaborations and opportunities.',
       email: 'Send an email',
       copy: 'Copy address',
       copied: 'Copied',
     },
-    footer: { rights: 'All rights reserved.', built: 'Designed and hand-coded with Astro.', top: 'Back to top' },
+    footer: { rights: 'All rights reserved.', top: 'Back to top' },
     project: {
       back: 'All work',
       overview: 'Overview',

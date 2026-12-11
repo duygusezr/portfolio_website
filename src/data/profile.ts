@@ -139,10 +139,10 @@ export const training = [
 export const toolbox: { group: L; items: string[] }[] = [
   { group: { tr: 'Diller', en: 'Languages' }, items: ['Python', 'C#', 'C++', 'JavaScript', 'Node.js'] },
   { group: { tr: 'Yapay zekâ & LLM', en: 'AI & LLM' }, items: ['LLM', 'RAG', 'NLP', 'TensorFlow', 'PyTorch', 'Scikit-learn', 'LangChain', 'ChromaDB'] },
+  { group: { tr: 'Görüntü işleme', en: 'Computer vision' }, items: ['Tesseract OCR', 'Object detection', 'ROI'] },
   { group: { tr: 'Agent & otomasyon', en: 'Agents & automation' }, items: ['n8n', 'Tool use', 'Orchestrator / sub-agent', 'Prompt engineering', 'API integrations'] },
-  { group: { tr: 'Backend & web', en: 'Backend & web' }, items: ['FastAPI', '.NET', 'React', 'REST API', 'WebSocket'] },
-  { group: { tr: 'XR & oyun', en: 'XR & games' }, items: ['Unity', 'Unreal Engine 5', 'XR Interaction Toolkit', 'Meta Quest 3', 'Physics-based interaction'] },
-  { group: { tr: '3B & içerik', en: '3D & content' }, items: ['Blender', 'Scene design', 'Product design', 'Rendering'] },
+  { group: { tr: 'Backend, web & mobil', en: 'Backend, web & mobile' }, items: ['FastAPI', '.NET', 'React', 'REST API', 'WebSocket', 'Mobile apps'] },
+  { group: { tr: 'XR & oyun', en: 'XR & games' }, items: ['Unity', 'Unreal Engine 5', 'XR Interaction Toolkit', 'Meta Quest 3', 'Physics-based interaction', 'Blender'] },
   { group: { tr: 'Veri', en: 'Data' }, items: ['PostgreSQL', 'PostGIS'] },
   { group: { tr: 'Araçlar & süreç', en: 'Tools & process' }, items: ['Docker', 'Git', 'GitHub', 'Agile', 'Scrum'] },
 ];
@@ -150,28 +150,22 @@ export const toolbox: { group: L; items: string[] }[] = [
 /** Areas of expertise. `projects` are project slugs; `evidence` are non-project facts (experience). */
 export const disciplines: { id: string; name: L; blurb: L; projects: string[]; evidence?: L[] }[] = [
   {
-    id: 'software',
-    name: { tr: 'Yazılım Mühendisliği', en: 'Software Engineering' },
-    blurb: { tr: 'Doğrulanabilir, bakımı kolay, uçtan uca sistemler.', en: 'Verifiable, maintainable, end-to-end systems.' },
-    projects: ['ela-avatar-assistant', 'uav-flight-logbook', 'teknofest-autonomous-assistant'],
-  },
-  {
     id: 'ai',
     name: { tr: 'Yapay Zekâ', en: 'Artificial Intelligence' },
-    blurb: { tr: 'LLM, RAG, tool calling ve agent mimarileri.', en: 'LLMs, RAG, tool calling and agent architectures.' },
+    blurb: { tr: 'LLM, RAG, tool calling, agent mimarileri ve yapay zekâ modelleri.', en: 'LLMs, RAG, tool calling, agent architectures and AI models.' },
     projects: ['ela-avatar-assistant', 'teknofest-autonomous-assistant', 'rag-document-analyzer', 'visually-impaired-guide'],
   },
   {
-    id: 'xr',
-    name: { tr: 'XR / VR / AR', en: 'XR / VR / AR' },
-    blurb: { tr: 'Meta Quest için fizik tabanlı, eğitici deneyimler.', en: 'Physics-based training experiences for Meta Quest.' },
-    projects: ['vr-disaster-training', 'factory-digital-twin'],
+    id: 'vision',
+    name: { tr: 'Görüntü İşleme', en: 'Computer Vision' },
+    blurb: { tr: 'OCR ile belge okuma ve gerçek zamanlı nesne algılama.', en: 'Document reading with OCR and real-time object detection.' },
+    projects: ['rag-document-analyzer', 'visually-impaired-guide'],
   },
   {
-    id: 'games',
-    name: { tr: 'Oyun Geliştirme', en: 'Game Development' },
-    blurb: { tr: 'Unity ve Unreal Engine 5 ile oynanış sistemleri.', en: 'Gameplay systems in Unity and Unreal Engine 5.' },
-    projects: ['zombie-fps', 'brewing-bad', 'vr-disaster-training'],
+    id: 'fullstack',
+    name: { tr: 'Full-Stack Geliştirme', en: 'Full-Stack Development' },
+    blurb: { tr: 'Backend servisleri, API’ler ve web arayüzleri: FastAPI, .NET, React, PostgreSQL.', en: 'Backend services, APIs and web interfaces: FastAPI, .NET, React, PostgreSQL.' },
+    projects: ['ela-avatar-assistant', 'uav-flight-logbook', 'teknofest-autonomous-assistant'],
   },
   {
     id: 'mobile',
@@ -180,16 +174,22 @@ export const disciplines: { id: string; name: L; blurb: L; projects: string[]; e
     projects: [],
   },
   {
-    id: 'fullstack',
-    name: { tr: 'Full-Stack Geliştirme', en: 'Full-Stack Development' },
-    blurb: { tr: 'FastAPI, .NET, React, WebSocket ve PostgreSQL.', en: 'FastAPI, .NET, React, WebSocket and PostgreSQL.' },
+    id: 'software',
+    name: { tr: 'Yazılım Mühendisliği', en: 'Software Engineering' },
+    blurb: { tr: 'Doğrulanabilir, bakımı kolay, uçtan uca sistemler.', en: 'Verifiable, maintainable, end-to-end systems.' },
     projects: ['ela-avatar-assistant', 'uav-flight-logbook', 'teknofest-autonomous-assistant'],
   },
   {
-    id: '3d',
-    name: { tr: '3B Modelleme', en: '3D Modeling' },
-    blurb: { tr: 'Blender’da modelleme, doku, simülasyon ve render.', en: 'Modeling, texturing, simulation and rendering in Blender.' },
-    projects: ['golden-hour-tea', 'stylized-mushroom', 'injection-molding-machine'],
+    id: 'xr',
+    name: { tr: 'XR / VR / AR', en: 'XR / VR / AR' },
+    blurb: { tr: 'Meta Quest için fizik tabanlı, eğitici deneyimler.', en: 'Physics-based training experiences for Meta Quest.' },
+    projects: ['vr-disaster-training', 'factory-digital-twin', 'injection-molding-machine'],
+  },
+  {
+    id: 'games',
+    name: { tr: 'Oyun Geliştirme', en: 'Game Development' },
+    blurb: { tr: 'Unity ve Unreal Engine 5 ile oynanış sistemleri.', en: 'Gameplay systems in Unity and Unreal Engine 5.' },
+    projects: ['zombie-fps', 'brewing-bad', 'vr-disaster-training'],
   },
   {
     id: 'twin',

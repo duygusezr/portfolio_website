@@ -222,7 +222,7 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
     aspect-ratio: 16 / 9; border-radius: var(--radius-l);
     box-shadow: 0 50px 100px -40px rgb(216 57 149 / 0.75), 0 30px 60px -30px rgb(0 0 0 / 0.3);
   }
-  .hero-media :global(.cover-xl.cover--ui) { padding: 5% 9% 0; }
+  .hero-media :global(.cover-xl.cover--ui) { --fw: 80cqw; --fh: 86cqh; }
   .player { view-transition-name: cover; border-radius: var(--radius-l); overflow: hidden; background: var(--blue); aspect-ratio: 16 / 9; box-shadow: 0 50px 100px -40px rgb(216 57 149 / 0.75); }
   .player video { width: 100%; height: 100%; object-fit: cover; }
 
@@ -261,12 +261,11 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
   }
 
   .media { padding-bottom: clamp(72px, 10vw, 140px); }
-  .media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
   .media-grid > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   .shot { margin: 0; border-radius: var(--radius-l); overflow: hidden; background: var(--white); border: 1px solid var(--line); box-shadow: var(--glass-shadow); padding: 8px; }
   .shot :global(img) { border-radius: 14px; }
-  .shot :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-  .shot--ui :global(img) { object-fit: contain; background: var(--bg-3); }
+  .shot :global(img) { display: block; width: 100%; height: auto; }
   .shot figcaption { padding: 10px 8px 2px; font-size: 0.68rem; color: var(--fg-3); text-transform: none; letter-spacing: 0.02em; }
   .embed {
     position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid var(--line);

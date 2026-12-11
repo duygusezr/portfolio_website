@@ -14,9 +14,13 @@ const { project: p, lang, sizes = '(max-width: 860px) 100vw, 50vw', eager = fals
 const cover = p.cover;
 const kind = cover?.kind ?? 'scene';
 const widths = [480, 800, 1200, 1600];
+// Covers are never cropped: screenshots keep their own proportions inside the window frame,
+// and scenes that are not 16:9 are letterboxed over a blurred copy of themselves.
+const ratio = cover ? cover.src.width / cover.src.height : 16 / 9;
+const letterbox = cover && kind === 'scene' && Math.abs(ratio - 16 / 9) > 0.02;
 ---
 
-<div class:list={['cover', `cover--${cover ? kind : 'motif'}`, { reeded: !cover || kind === 'ui' }, cls]}>
+<div class:list={['cover', `cover--${cover ? kind : 'motif'}`, { reeded: !cover || kind === 'ui' }, cls]} style={`--r: ${ratio.toFixed(4)}`}>
   {cover && kind === 'ui' && (
     <div class="frame">
       <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -30,6 +34,11 @@ const widths = [480, 800, 1200, 1600];
         fetchpriority={eager ? 'high' : 'auto'}
         quality={72}
       />
+    </div>
+  )}
+  {letterbox && (
+    <div class="fill" aria-hidden="true">
+      <Picture src={cover.src} alt="" widths={widths} sizes={sizes} formats={['avif', 'webp']} fallbackFormat="jpg" loading={eager ? 'eager' : 'lazy'} quality={72} />
     </div>
   )}
   {cover && kind === 'scene' && (
@@ -91,16 +100,22 @@ const widths = [480, 800, 1200, 1600];
   .cover {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
+    container-type: size;
     border-radius: var(--radius);
     background: var(--bg-3);
     isolation: isolate;
   }
-  .cover :global(picture), .cover > :global(picture img) { display: block; width: 100%; height: 100%; }
-  .cover :global(img) {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    transition: transform 1.2s var(--ease-out);
+  .cover > :global(picture), .fill :global(picture) { display: block; width: 100%; height: 100%; }
+  .cover > :global(picture img) {
+    position: relative; z-index: 1;
+    display: block; width: 100%; height: 100%;
+    object-fit: contain;
+  }
+  .fill { position: absolute; inset: 0; }
+  .fill :global(img) {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    filter: blur(22px) saturate(1.15); transform: scale(1.15); opacity: 0.85;
   }
   /* UI screenshots sit on a blue, light-washed glass stage */
   .cover--ui {
@@ -110,18 +125,21 @@ const widths = [480, 800, 1200, 1600];
       radial-gradient(70% 90% at 10% 100%, rgb(0 0 0 / 0.28), transparent 70%),
       var(--blue);
     display: grid;
-    padding: 7% 7% 0;
-    align-items: end;
+    place-items: center;
+    /* frame width that keeps the whole screenshot (plus its title bar) inside the stage */
+    --fw: 84cqw;
+    --fh: 84cqh;
   }
   .frame {
-    width: 100%;
-    border-radius: 12px 12px 0 0;
+    width: min(var(--fw), calc((var(--fh) - 23px) * var(--r)));
+    border-radius: 12px;
     overflow: hidden;
     background: var(--white);
     box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(252 255 255 / 0.5);
     transition: transform 1s var(--ease-out);
   }
-  .frame :global(img) { aspect-ratio: 16 / 9.6; object-position: top; }
+  .frame :global(picture) { display: block; }
+  .frame :global(img) { display: block; width: 100%; height: auto; }
   .chrome { display: flex; gap: 5px; padding: 8px 10px; background: rgb(252 255 255 / 0.85); }
   .chrome i { width: 7px; height: 7px; border-radius: 50%; background: rgb(5 147 198 / 0.3); }
   .chrome i:first-child { background: var(--pink); }

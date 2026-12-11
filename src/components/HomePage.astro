@@ -13,11 +13,11 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tr = lang === 'tr';
 const title = tr
-  ? 'Duygu Sezer — Yazılım Geliştirici · Yapay Zekâ, XR & Oyun'
-  : 'Duygu Sezer — Software Developer · AI, XR & Games';
+  ? 'Duygu Sezer — Yazılım Geliştirici · Yapay Zekâ & Full-Stack'
+  : 'Duygu Sezer — Software Developer · AI & Full-Stack';
 const description = tr
-  ? 'Duygu Sezer; yapay zekâ asistanları, VR eğitim simülasyonları, dijital ikizler, oyunlar ve 3B işler geliştiren bir bilgisayar mühendisi. Vaka çalışmaları, deneyim ve iletişim.'
-  : 'Duygu Sezer is a computer engineer building AI assistants, VR training simulations, digital twins, games and 3D work. Case studies, experience and contact.';
+  ? 'Duygu Sezer; LLM, RAG ve görüntü işleme sistemleri, backend servisleri ve mobil uygulamalar geliştiren, yapay zekâ odaklı bir full-stack geliştirici. Vaka çalışmaları, deneyim ve iletişim.'
+  : 'Duygu Sezer is an AI-focused full-stack developer building LLM, RAG and computer-vision systems, backend services and mobile apps. Case studies, experience and contact.';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -28,7 +28,7 @@ const jsonLd = {
   worksFor: { '@type': 'Organization', name: experience[0].org },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bursa Uludağ Üniversitesi' },
   address: { '@type': 'PostalAddress', addressLocality: 'Bursa', addressCountry: 'TR' },
-  knowsAbout: ['Artificial Intelligence', 'Large Language Models', 'RAG', 'Virtual Reality', 'Extended Reality', 'Game Development', 'Unity', 'Unreal Engine', 'Digital Twin', '3D Modeling', 'Blender', 'Full-Stack Development'],
+  knowsAbout: ['Artificial Intelligence', 'Machine Learning', 'Large Language Models', 'RAG', 'Computer Vision', 'Full-Stack Development', 'Backend Development', 'Mobile Development', 'Virtual Reality', 'Game Development', 'Unity', 'Unreal Engine', 'Digital Twin'],
   sameAs: person.socials.map((s) => s.href),
 };
 ---

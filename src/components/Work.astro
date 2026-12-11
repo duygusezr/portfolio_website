@@ -157,7 +157,7 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
     box-shadow: 0 50px 100px -40px rgb(216 57 149 / 0.55), 0 30px 60px -30px rgb(5 147 198 / 0.5);
     transition: transform 1s var(--ease-out), box-shadow 1s var(--ease-out);
   }
-  .stage-media :global(.cover--ui) { padding: 5% 10% 0; }
+  .stage-media :global(.cover--ui) { --fw: 80cqw; --fh: 86cqh; }
   .halo {
     position: absolute; z-index: -1; left: 10%; right: 10%; top: 12%; bottom: -6%;
     border-radius: 50%;
@@ -166,7 +166,6 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
   }
   .stage--blue .halo { background: radial-gradient(closest-side, rgb(5 147 198 / 0.5), rgb(216 57 149 / 0.25) 60%, transparent); }
   .stage-media:hover :global(.cover) { transform: translateY(-6px); box-shadow: 0 60px 110px -40px rgb(216 57 149 / 0.7), 0 30px 60px -30px rgb(5 147 198 / 0.55); }
-  .stage-media:hover :global(img) { transform: scale(1.025); }
 
   .stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: clamp(24px, 3vw, 36px); }
   .stack li {
@@ -208,7 +207,7 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
   }
   .tile a:hover .tile-cta { background: var(--pink); color: var(--white); box-shadow: var(--pink-glow); }
   .tile :global(.cover) {
-    width: 100%; margin-top: auto; aspect-ratio: 16 / 10;
+    width: 100%; margin-top: auto; aspect-ratio: 16 / 9;
     border-radius: var(--radius-l);
     box-shadow: 0 30px 60px -34px rgb(5 147 198 / 0.6);
     transition: transform 0.9s var(--ease-out);
@@ -219,6 +218,6 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
   @media (max-width: 560px) {
     .filter { height: 36px; padding: 0 12px; font-size: 0.84rem; }
     .stage { padding-inline: 14px; }
-    .stage-media :global(.cover--ui) { padding: 6% 5% 0; }
+    .stage-media :global(.cover--ui) { --fw: 90cqw; --fh: 88cqh; }
   }
 </style>
