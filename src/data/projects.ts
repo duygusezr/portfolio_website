@@ -13,9 +13,13 @@ import brewingOrders from '../assets/projects/brewing-orders.jpg';
 import brewingMenu from '../assets/projects/brewing-menu.jpg';
 import teaPour from '../assets/projects/golden-hour-tea-pour.png';
 import teaClay from '../assets/projects/golden-hour-tea-clay.png';
-import mushroom from '../assets/projects/stylized-mushroom.png';
 import injection from '../assets/projects/injection-machine.jpg';
 import guideRoi from '../assets/projects/guide-roi.jpg';
+import piyasaHub from '../assets/projects/piyasa-hub.jpg';
+import piyasaChart from '../assets/projects/piyasa-chart.jpg';
+import piyasaAssistant from '../assets/projects/piyasa-assistant.jpg';
+import piyasaScenarios from '../assets/projects/piyasa-scenarios.jpg';
+import piyasaSimulation from '../assets/projects/piyasa-simulation.jpg';
 import guideApproach from '../assets/projects/guide-approach.jpg';
 import guideWalkway from '../assets/projects/guide-walkway.jpg';
 import guideClose from '../assets/projects/guide-close.jpg';
@@ -147,6 +151,40 @@ export const projects: Project[] = [
     cover: { src: rag, kind: 'ui', alt: { tr: 'RAG uygulamasının Gradio arayüzü', en: 'Gradio interface of the RAG app' } },
     video: { type: 'youtube', id: 'gpgWwUZe2bg' },
     links: [gh('dogal-dil-tabanli-dokuman-analiz-sistemi'), yt('gpgWwUZe2bg')],
+  },
+  {
+    slug: 'piyasa-nabzi-ai',
+    name: { tr: 'Piyasa Nabzı AI', en: 'Piyasa Nabzı AI' },
+    title: { tr: 'Piyasa Nabzı AI — Çok Ajanlı Finansal Analiz', en: 'Piyasa Nabzı AI — Multi-Agent Financial Analysis' },
+    short: {
+      tr: 'Altı yapay zekâ ajanının canlı piyasa verisi ve haberlerden Türkçe portföy senaryoları ürettiği karar destek sistemi.',
+      en: 'A decision-support system where six AI agents turn live market data and news into portfolio scenarios.',
+    },
+    summary: {
+      tr: 'Kullanıcının Türkçe yazdığı finansal hedefi anlayan, Binance, Yahoo Finance ve TCMB gibi kaynaklardan canlı piyasa verisi çeken, küresel haberleri NLP ile sınıflandıran ve Gemini 2.5 Flash ile kişiselleştirilmiş portföy senaryoları üreten çok ajanlı bir karar destek platformu. Gerçek fiyatlarla sanal portföy simülasyonu da içerir; eğitim ve simülasyon amaçlıdır, yatırım tavsiyesi vermez.',
+      en: 'A multi-agent decision-support platform that understands a financial goal written in plain Turkish, pulls live market data from sources such as Binance, Yahoo Finance and the Turkish central bank, classifies global news with NLP and uses Gemini 2.5 Flash to produce personalised portfolio scenarios. It also includes a paper-trading simulation at real prices; it is built for education and simulation, not investment advice.',
+    },
+    period: { tr: 'May 2026', en: 'May 2026' },
+    categories: ['ai', 'fullstack'],
+    stack: ['Gemini 2.5 Flash', 'Multi-agent', 'FastAPI', 'Server-Sent Events', 'React', 'TypeScript', 'Tailwind CSS', 'SQLite', 'JWT', 'Docker'],
+    role: [
+      { tr: 'Hedef ayrıştırma, piyasa verisi, haber sinyali, portföy, risk ve uyumluluk için altı ayrı ajan tasarladım; ajanlar paralel çalışıyor ve sonuç SSE ile canlı akıyor.', en: 'Designed six agents for goal parsing, market data, news signals, portfolio, risk and compliance; they run in parallel and stream the result live over SSE.' },
+      { tr: 'Haberleri Gemini ile yön, risk ve etkilenen varlık bazında sınıflandıran NLP hattını kurdum.', en: 'Built the NLP pipeline that uses Gemini to classify news by direction, risk and affected assets.' },
+      { tr: 'FastAPI backend’ini ve React + TypeScript arayüzünü geliştirdim; JWT ile oturum yönetimi ve gerçek fiyatlarla sanal portföy simülasyonu ekledim.', en: 'Built the FastAPI backend and the React + TypeScript interface, with JWT sessions and a paper-trading simulation at real prices.' },
+    ],
+    highlights: [
+      { value: '6', label: { tr: 'paralel çalışan yapay zekâ ajanı', en: 'AI agents running in parallel' } },
+      { value: '5+', label: { tr: 'canlı veri kaynağı', en: 'live data sources' } },
+    ],
+    cover: { src: piyasaHub, kind: 'ui', alt: { tr: 'Intelligence Hub ekranı: altı ajan, piyasa özeti ve NLP haber sinyalleri', en: 'Intelligence Hub screen: six agents, market snapshot and NLP news signals' } },
+    gallery: [
+      { src: piyasaChart, kind: 'ui', alt: { tr: 'Piyasa ekranında gram altın için mum grafiği', en: 'Candlestick chart for gold on the market screen' } },
+      { src: piyasaAssistant, kind: 'ui', alt: { tr: 'AI asistanın net görüşü ve portföy bazlı analizi', en: 'The AI assistant’s overall view and portfolio analysis' } },
+      { src: piyasaScenarios, kind: 'ui', alt: { tr: 'Dengeli, agresif ve koruyucu senaryolar ile riskler', en: 'Balanced, aggressive and defensive scenarios with risks' } },
+      { src: piyasaSimulation, kind: 'ui', alt: { tr: 'Gerçek fiyatlarla çalışan sanal portföy simülasyonu', en: 'Paper-trading portfolio simulation at real prices' } },
+    ],
+    video: { type: 'youtube', id: 'p8og5baPe-k' },
+    links: [gh('piyasa-nabzi-ai'), yt('p8og5baPe-k')],
   },
   {
     slug: 'teknofest-autonomous-assistant',
@@ -424,27 +462,6 @@ export const projects: Project[] = [
         label: { tr: 'Sketchfab’da gör', en: 'View on Sketchfab' },
       },
     ],
-  },
-  {
-    slug: 'stylized-mushroom',
-    name: { tr: 'Stilize Mantar', en: 'Stylized Mushroom' },
-    title: { tr: 'Stilize Mantar', en: 'Stylized Mushroom' },
-    short: {
-      tr: 'Elle boyanmış dokusuyla, oyunlara uygun stilize bir Blender asset’i.',
-      en: 'A hand-painted, game-ready stylized asset made in Blender.',
-    },
-    summary: {
-      tr: 'Tamamen Blender’da oluşturulan stilize bir mantar: modelleme, UV açma, doku boyama, ışıklandırma ve render aşamalarının tümünü kapsıyor. Oyun ortamları ve gerçek zamanlı uygulamalara uygun, sade ve göz alıcı bir asset üretmeye odaklanan kişisel bir çalışma.',
-      en: 'A stylized mushroom created entirely in Blender, covering modeling, UV unwrapping, texture painting, lighting and rendering. A personal study focused on a clean, appealing asset suitable for game environments and real-time apps.',
-    },
-    categories: ['3d'],
-    stack: ['Blender', 'UV unwrapping', 'Texture painting', 'Stylized'],
-    role: [
-      { tr: 'Modelleme, UV açma, ışıklandırma ve render aşamalarını tamamladım.', en: 'Handled modeling, UV unwrapping, lighting and rendering.' },
-      { tr: 'Dokuyu Blender’ın Texture Paint iş akışıyla elle boyadım.', en: 'Hand-painted the texture using Blender’s Texture Paint workflow.' },
-    ],
-    cover: { src: mushroom, kind: 'scene', alt: { tr: 'Kırmızı başlıklı, beyaz benekli stilize mantar', en: 'Stylized mushroom with a red, white-spotted cap' } },
-    links: [{ kind: 'artstation', href: 'https://www.artstation.com/artwork/nJoWPK', label: { tr: 'ArtStation’da gör', en: 'View on ArtStation' } }],
   },
 ];
 

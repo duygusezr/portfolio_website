@@ -153,7 +153,7 @@ export const disciplines: { id: string; name: L; blurb: L; projects: string[]; e
     id: 'ai',
     name: { tr: 'Yapay Zekâ', en: 'Artificial Intelligence' },
     blurb: { tr: 'LLM, RAG, tool calling, agent mimarileri ve yapay zekâ modelleri.', en: 'LLMs, RAG, tool calling, agent architectures and AI models.' },
-    projects: ['ela-avatar-assistant', 'teknofest-autonomous-assistant', 'rag-document-analyzer', 'visually-impaired-guide'],
+    projects: ['ela-avatar-assistant', 'piyasa-nabzi-ai', 'teknofest-autonomous-assistant', 'rag-document-analyzer', 'visually-impaired-guide'],
   },
   {
     id: 'vision',
@@ -165,7 +165,7 @@ export const disciplines: { id: string; name: L; blurb: L; projects: string[]; e
     id: 'fullstack',
     name: { tr: 'Full-Stack Geliştirme', en: 'Full-Stack Development' },
     blurb: { tr: 'Backend servisleri, API’ler ve web arayüzleri: FastAPI, .NET, React, PostgreSQL.', en: 'Backend services, APIs and web interfaces: FastAPI, .NET, React, PostgreSQL.' },
-    projects: ['ela-avatar-assistant', 'uav-flight-logbook', 'teknofest-autonomous-assistant'],
+    projects: ['ela-avatar-assistant', 'piyasa-nabzi-ai', 'uav-flight-logbook', 'teknofest-autonomous-assistant'],
   },
   {
     id: 'mobile',
