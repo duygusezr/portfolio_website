@@ -1,0 +1,22 @@
+---
+import { ui, type Lang } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = ui[lang].footer;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap bar">
+    <p>© {year} Duygu Sezer. {s.rights}</p>
+    <p class="muted">{s.built}</p>
+    <a class="link" href="#main">{s.top} ↑</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer { font-size: 0.85rem; color: var(--fg-2); }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 26px 96px; }
+  .muted { color: var(--fg-3); }
+  @media (min-width: 700px) { .bar { padding-bottom: 28px; } }
+</style>

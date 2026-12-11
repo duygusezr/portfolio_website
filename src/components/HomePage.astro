@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Work from './Work.astro';
+import Focus from './Focus.astro';
+import Story from './Story.astro';
+import Toolbox from './Toolbox.astro';
+import Contact from './Contact.astro';
+import { routes, type Lang } from '../data/i18n';
+import { person, experience } from '../data/profile';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = lang === 'tr';
+const title = tr
+  ? 'Duygu Sezer — Yazılım Geliştirici · Yapay Zekâ, XR & Oyun'
+  : 'Duygu Sezer — Software Developer · AI, XR & Games';
+const description = tr
+  ? 'Duygu Sezer; yapay zekâ asistanları, VR eğitim simülasyonları, dijital ikizler, oyunlar ve 3B işler geliştiren bir bilgisayar mühendisi. Vaka çalışmaları, deneyim ve iletişim.'
+  : 'Duygu Sezer is a computer engineer building AI assistants, VR training simulations, digital twins, games and 3D work. Case studies, experience and contact.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  url: person.url,
+  email: `mailto:${person.email}`,
+  jobTitle: 'Software Developer',
+  worksFor: { '@type': 'Organization', name: experience[0].org },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Bursa Uludağ Üniversitesi' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Bursa', addressCountry: 'TR' },
+  knowsAbout: ['Artificial Intelligence', 'Large Language Models', 'RAG', 'Virtual Reality', 'Extended Reality', 'Game Development', 'Unity', 'Unreal Engine', 'Digital Twin', '3D Modeling', 'Blender', 'Full-Stack Development'],
+  sameAs: person.socials.map((s) => s.href),
+};
+---
+
+<Base lang={lang} title={title} description={description} altPath={routes.home(tr ? 'en' : 'tr')} type="profile" jsonLd={jsonLd}>
+  <Hero lang={lang} />
+  <Work lang={lang} />
+  <Focus lang={lang} />
+  <Story lang={lang} />
+  <Toolbox lang={lang} />
+  <Contact lang={lang} />
+</Base>

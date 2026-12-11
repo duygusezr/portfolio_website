@@ -1,0 +1,192 @@
+---
+import Icon from './Icon.astro';
+import { ui, t, routes, type Lang } from '../data/i18n';
+import { experience, education, award, training } from '../data/profile';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = ui[lang];
+---
+
+<div class="paper story">
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <p class="kicker" data-reveal>{s.about.kicker}</p>
+      <h2 id="about-title" class="display statement" data-reveal>
+        {lang === 'tr'
+          ? <>Kodla başlayan, <em>dünyalara</em> dönüşen işler.</>
+          : <>Work that starts as code and <em>becomes a world.</em></>}
+      </h2>
+      <div class="about-body" data-reveal>
+        {s.about.body.map((p) => <p>{p}</p>)}
+        <dl class="facts">
+          <div><dt class="mono">{s.about.location}</dt><dd>{s.about.locationValue}</dd></div>
+          <div><dt class="mono">{s.about.languages}</dt><dd>{s.about.languagesValue}</dd></div>
+        </dl>
+        <a class="btn" href={routes.cv(lang)} target="_blank" rel="noopener"><Icon name="download" /> {s.cvLong}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section experience" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker" data-reveal>{s.experience.kicker}</p>
+        <h2 id="exp-title" class="display" data-reveal>{s.experience.title} <em>{s.experience.titleEm}</em></h2>
+      </header>
+
+      <ol class="timeline">
+        {experience.map((e) => (
+          <li class="job" data-reveal>
+            <p class="when mono">
+              {e.current && <span class="dot" aria-hidden="true"></span>}
+              {t(e.start, lang)} — {e.current ? s.experience.present : t(e.end!, lang)}
+            </p>
+            <div class="who">
+              <h3>{t(e.role, lang)}</h3>
+              <p class="org">{e.org}</p>
+            </div>
+            <div class="what">
+              <ul>{e.points.map((pt) => <li>{t(pt, lang)}</li>)}</ul>
+              <p class="tags mono">{e.tags.join(' · ')}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section recog" aria-labelledby="recog-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker" data-reveal>{s.recognition.kicker}</p>
+        <h2 id="recog-title" class="sr-only">{s.recognition.kicker}</h2>
+      </header>
+      <div class="bento">
+        <a class="tile award on-blue reeded" href={routes.project(lang, award.project)} data-reveal>
+          <p class="mono label">{s.recognition.award} · {t(award.date, lang)}</p>
+          <p class="display big">{t(award.badge, lang)}</p>
+          <h3>{t(award.title, lang)}</h3>
+          <p class="body">{t(award.body, lang)}</p>
+          <span class="go" aria-hidden="true"><Icon name="arrow-ne" size={22} /></span>
+        </a>
+        <div class="tile edu glass" data-reveal style="--d:.06s">
+          <p class="mono label">{s.recognition.education}</p>
+          <ul>
+            {education.map((ed) => (
+              <li>
+                <h3>{t(ed.school, lang)}</h3>
+                <p>{t(ed.degree, lang)}</p>
+                <p class="mono small">{t(ed.period, lang)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="tile train glass" data-reveal style="--d:.12s">
+          <p class="mono label">{s.recognition.training}</p>
+          <ul>
+            {training.map((tr) => (
+              <li>
+                <h3>
+                  {tr.href
+                    ? <a class="link-u" href={tr.href} target="_blank" rel="noopener">{t(tr.title, lang)} <Icon name="arrow-ne" size={13} /></a>
+                    : t(tr.title, lang)}
+                </h3>
+                <p class="sub">{t(tr.sub, lang)}{t(tr.period, lang) && <span class="mono small"> · {t(tr.period, lang)}</span>}</p>
+                <p class="body">{t(tr.body, lang)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .story { position: relative; }
+  .about { padding-bottom: clamp(40px, 6vw, 80px); }
+  .about-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .about-grid > .kicker { grid-column: 1 / -1; margin-bottom: 18px; }
+  .statement { grid-column: 1 / span 7; font-size: var(--step-4); line-height: 1; text-wrap: balance; }
+  .about-body { grid-column: 9 / -1; display: grid; gap: 18px; align-content: start; color: var(--fg-2); }
+  .about-body .btn { justify-self: start; margin-top: 6px; background: var(--glass-strong); }
+  .facts { display: grid; gap: 12px; margin: 6px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+  .facts div { display: flex; justify-content: space-between; gap: 16px; }
+  .facts dt { color: var(--fg-3); font-size: 0.7rem; padding-top: 4px; }
+  .facts dd { margin: 0; color: var(--fg); text-align: right; }
+  @media (max-width: 900px) { .statement, .about-body { grid-column: 1 / -1; } }
+
+  .experience { padding-top: clamp(40px, 6vw, 80px); }
+  .timeline { display: grid; gap: 12px; position: relative; }
+  .job {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 4fr) minmax(0, 5.6fr);
+    gap: 24px;
+    padding: 28px clamp(20px, 2.4vw, 32px);
+    border-radius: var(--radius-l);
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.5s var(--ease-out);
+  }
+  .job:first-child { border-color: rgb(5 147 198 / 0.4); }
+  .job:first-child::after {
+    content: ''; position: absolute; left: 0; top: 24px; bottom: 24px; width: 3px; border-radius: 3px;
+    background: linear-gradient(var(--blue), var(--pink));
+  }
+  .when { display: flex; align-items: center; gap: 10px; color: var(--fg-3); font-size: 0.72rem; padding-top: 6px; }
+  .who h3 { font-weight: 400; letter-spacing: -0.035em; font-size: var(--step-2); line-height: 1.08; margin-bottom: 6px; }
+  .org { color: var(--fg); font-weight: 500; }
+  .what ul { display: grid; gap: 8px; margin-bottom: 14px; }
+  .what li { position: relative; padding-left: 20px; color: var(--fg-2); line-height: 1.55; }
+  .what li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); opacity: 0.55; }
+  .tags { color: var(--fg-3); font-size: 0.68rem; }
+  @media (max-width: 900px) {
+    .job { grid-template-columns: 1fr; gap: 10px; }
+  }
+
+  .recog { padding-top: 0; }
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+  .tile { border-radius: var(--radius-l); padding: clamp(24px, 3vw, 40px); position: relative; }
+  .label { color: var(--fg-3); font-size: 0.7rem; margin-bottom: 18px; }
+  .award {
+    grid-column: 1 / span 5; grid-row: span 2;
+    background:
+      radial-gradient(70% 60% at 90% 10%, rgb(216 57 149 / 0.85), transparent 70%),
+      radial-gradient(60% 60% at 0% 100%, rgb(0 0 0 / 0.3), transparent 70%),
+      var(--blue);
+    display: flex; flex-direction: column; justify-content: flex-end; min-height: 420px;
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s;
+    box-shadow: 0 30px 60px -30px rgb(5 147 198 / 0.8);
+  }
+  .award .label { margin-bottom: auto; }
+  .award .big { font-size: clamp(3.4rem, 7vw, 6rem); font-weight: 300; letter-spacing: -0.05em; line-height: 0.9; margin: 40px 0 14px; }
+  .award h3 { font-weight: 500; font-size: 1.1rem; margin-bottom: 10px; }
+  .award .body { color: var(--fg-2); font-size: 0.95rem; }
+  .award .go {
+    position: absolute !important; top: 24px; right: 24px; width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; background: rgb(252 255 255 / 0.18); border: 1px solid rgb(252 255 255 / 0.35);
+    transition: transform 0.45s var(--ease-out), background 0.3s;
+  }
+  .award:hover { transform: translateY(-4px); }
+  .award:hover .go { transform: rotate(45deg); background: var(--white); color: var(--pink); }
+  .edu { grid-column: 6 / -1; }
+  .edu ul { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .edu h3, .train h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 4px; }
+  .edu p { color: var(--fg-2); }
+  .small { font-size: 0.68rem; color: var(--fg-3); margin-top: 6px; }
+  .train { grid-column: 6 / -1; }
+  .train ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .train .sub { color: var(--fg-2); font-size: 0.9rem; margin-bottom: 8px; }
+  .train .body { color: var(--fg-2); font-size: 0.88rem; line-height: 1.5; }
+  .train a { display: inline-flex; align-items: center; gap: 4px; }
+  @media (max-width: 1100px) {
+    .award, .edu, .train { grid-column: 1 / -1; grid-row: auto; }
+    .award { min-height: 340px; }
+  }
+  @media (max-width: 700px) {
+    .edu ul, .train ul { grid-template-columns: 1fr; }
+  }
+</style>

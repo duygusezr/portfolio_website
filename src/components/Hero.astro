@@ -1,0 +1,206 @@
+---
+import Icon from './Icon.astro';
+import { ui, t, routes, type Lang } from '../data/i18n';
+import { experience, award } from '../data/profile';
+import { getProject } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = lang === 'tr';
+const h = ui[lang].hero;
+const now = experience[0];
+const latest = getProject('ela-avatar-assistant')!;
+const features = tr
+  ? [
+      { icon: 'spark', a: 'Yapay zekâ', b: 'LLM, RAG ve agent sistemleri' },
+      { icon: 'cube', a: 'XR / VR', b: 'Meta Quest için eğitim deneyimleri' },
+      { icon: 'play', a: 'Oyun', b: 'Unity ve Unreal Engine 5' },
+      { icon: 'twin', a: 'Dijital ikiz', b: 'Endüstriyel simülasyon' },
+      { icon: 'stack', a: 'Full-stack & mobil', b: 'FastAPI, .NET, React' },
+    ]
+  : [
+      { icon: 'spark', a: 'AI', b: 'LLMs, RAG and agent systems' },
+      { icon: 'cube', a: 'XR / VR', b: 'Training experiences for Meta Quest' },
+      { icon: 'play', a: 'Games', b: 'Unity and Unreal Engine 5' },
+      { icon: 'twin', a: 'Digital twin', b: 'Industrial simulation' },
+      { icon: 'stack', a: 'Full-stack & mobile', b: 'FastAPI, .NET, React' },
+    ];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="frame-wrap">
+    <div class="panel on-blue reeded" data-hero>
+      <div class="lights" aria-hidden="true">
+        <span class="light light--deep l1"></span>
+        <span class="light light--sky l2"></span>
+        <span class="light light--pink l3"></span>
+        <span class="light light--white l4"></span>
+        <span class="light light--pink l5" data-follow></span>
+      </div>
+
+      <div class="grid wrap">
+        <div class="copy">
+          <p class="kicker hero-in" style="--i:0">{h.eyebrow}</p>
+          <h1 id="hero-title" class="display title hero-in" style="--i:1">
+            {h.titleA} {h.titleB} <em>{h.titleC}</em> {h.titleD}
+          </h1>
+          <p class="lead hero-in" style="--i:2">{h.lead}</p>
+          <div class="ctas hero-in" style="--i:3">
+            <a class="btn btn--primary" href="#work">{h.ctaWork} <Icon name="arrow-ne" /></a>
+            <a class="btn btn--glass" href="#contact">{h.ctaContact}</a>
+          </div>
+        </div>
+
+        <aside class="board hero-in" style="--i:2" aria-label={tr ? 'Güncel durum' : 'Current status'}>
+          <div class="board-in glass">
+            <span class="handle" aria-hidden="true"></span>
+            <p class="board-top mono"><span class="pin" aria-hidden="true"></span>Nilüfer, Bursa · Türkiye</p>
+
+            <div class="slot glass">
+              <p class="slot-head"><span>{h.now}</span><span class="pill"><span class="dot" aria-hidden="true"></span>{tr ? 'Aktif' : 'Active'}</span></p>
+              <div class="slot-row">
+                <div><p class="cap">{t(now.start, lang)}</p><p class="big">XRealm</p></div>
+                <span class="gap" aria-hidden="true"></span>
+                <div class="r"><p class="cap">{tr ? 'Rol' : 'Role'}</p><p class="big sm">{t(now.role, lang)}</p></div>
+              </div>
+            </div>
+
+            <a class="slot glass" href={routes.project(lang, award.project)}>
+              <p class="slot-head"><span>{tr ? 'Başarı' : 'Award'}</span><span class="pill">★ {t(award.badge, lang)}</span></p>
+              <div class="slot-row">
+                <div><p class="cap">{t(award.date, lang)}</p><p class="big">TEKNOFEST</p></div>
+                <span class="gap" aria-hidden="true"></span>
+                <div class="r"><p class="cap">{tr ? 'Yarışma' : 'Track'}</p><p class="big sm">{tr ? 'Türkçe NLP' : 'Turkish NLP'}</p></div>
+              </div>
+            </a>
+
+            <a class="slot glass" href={routes.project(lang, latest.slug)}>
+              <p class="slot-head"><span>{tr ? 'Son proje' : 'Latest project'}</span><Icon name="arrow-ne" size={14} /></p>
+              <p class="big sm">{t(latest.name, lang)}</p>
+              <p class="cap">{latest.stack.slice(0, 3).join(' · ')}</p>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <ul class="features wrap hero-in" style="--i:4">
+        {features.map((f) => (
+          <li>
+            <span class="ficon" aria-hidden="true">
+              {f.icon === 'spark' && <svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>}
+              {f.icon === 'cube' && <svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5" /></svg>}
+              {f.icon === 'play' && <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4" /><path d="M8 10v4M6 12h4M15 11h.01M17 13h.01" /></svg>}
+              {f.icon === 'twin' && <svg viewBox="0 0 24 24"><rect x="3" y="7" width="7" height="10" rx="1.5" /><rect x="14" y="7" width="7" height="10" rx="1.5" stroke-dasharray="2 2" /><path d="M10 12h4" /></svg>}
+              {f.icon === 'stack' && <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5" /></svg>}
+            </span>
+            <p><strong>{f.a}</strong><span>{f.b}</span></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero';
+</script>
+
+<style>
+  .hero { padding: 10px 10px 0; }
+  .frame-wrap { max-width: 1680px; margin-inline: auto; }
+  .panel {
+    border-radius: clamp(22px, 2.6vw, 36px);
+    background: var(--blue);
+    min-height: min(calc(100svh - 20px), 940px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: calc(var(--header-h) + clamp(28px, 6vh, 72px));
+  }
+
+  /* Light field — the "motion-blurred subject" of the composition */
+  .l1 { width: 60%; height: 90%; left: -18%; top: 10%; opacity: 0.9; animation-duration: 22s; }
+  .l2 { width: 55%; height: 70%; right: -10%; top: -20%; opacity: 0.7; animation-duration: 20s; animation-delay: -6s; }
+  .l3 { width: 32%; height: 86%; left: 45%; top: 4%; opacity: 1; filter: blur(64px); animation-duration: 16s; border-radius: 40% 60% 55% 45%; }
+  .l4 { width: 16%; height: 46%; left: 55%; top: 4%; opacity: 0.5; filter: blur(50px); animation-duration: 14s; animation-delay: -3s; }
+  .l5 { width: 26vw; height: 26vw; left: 0; top: 0; opacity: 0; filter: blur(80px); animation: none; transition: opacity 0.8s; }
+  .panel:hover .l5 { opacity: 0.5; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: end;
+    flex: 1;
+  }
+  .copy { grid-column: 1 / span 7; padding-bottom: clamp(16px, 3vh, 40px); }
+  .kicker { color: var(--fg-2); }
+  .kicker::before { background: var(--white); box-shadow: 0 0 0 4px rgb(252 255 255 / 0.2); }
+  .title {
+    font-size: var(--step-5);
+    margin: 20px 0 26px;
+    text-wrap: balance;
+    text-shadow: 0 2px 30px rgb(0 0 0 / 0.12);
+  }
+  .lead { margin-bottom: 32px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Glass status board */
+  .board { grid-column: 9 / -1; align-self: center; justify-self: end; width: 100%; max-width: 380px; }
+  .board-in { position: relative; border-radius: 26px; padding: 16px; display: grid; gap: 10px; }
+  .board-top { display: flex; align-items: center; gap: 8px; color: var(--fg-2); font-size: 0.66rem; padding: 4px 6px 6px; }
+  .pin { width: 8px; height: 8px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 1.5px solid currentColor; }
+  .handle { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); width: 44px; height: 4px; border-radius: 4px; background: rgb(252 255 255 / 0.7); }
+  .slot { display: block; border-radius: 18px; padding: 14px 16px; transition: background 0.3s, transform 0.4s var(--ease-out); }
+  a.slot:hover { background: var(--glass-strong); transform: translateY(-2px); }
+  .slot-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--fg-2); margin-bottom: 8px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; padding: 3px 9px; border-radius: 999px; background: rgb(252 255 255 / 0.16); color: var(--fg); }
+  .slot-row { display: flex; align-items: flex-end; gap: 12px; }
+  .slot-row .r { text-align: right; }
+  .gap { flex: 1; height: 1px; margin-bottom: 10px; background: linear-gradient(90deg, transparent, rgb(252 255 255 / 0.5), transparent); }
+  .cap { font-size: 0.7rem; color: var(--fg-3); }
+  .big { font-size: 1.35rem; font-weight: 400; letter-spacing: -0.03em; line-height: 1.15; }
+  .big.sm { font-size: 1.05rem; }
+
+  /* Feature strip */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: clamp(28px, 4vh, 48px);
+    padding-block: 22px 26px;
+    border-top: 1px solid var(--line);
+  }
+  .features li { display: flex; gap: 12px; padding-right: 16px; }
+  .features li + li { padding-left: 18px; border-left: 1px solid var(--line); }
+  .ficon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+  .features p { display: grid; gap: 2px; font-size: 0.82rem; line-height: 1.35; }
+  .features strong { font-weight: 500; }
+  .features p span { color: var(--fg-3); }
+
+  .js .hero-in { animation: heroIn 1.1s var(--ease-out) both; animation-delay: calc(var(--i) * 0.09s + 0.1s); }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } }
+
+  @media (max-width: 1100px) {
+    .board { grid-column: 8 / -1; }
+    .features { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; }
+    .features li:nth-child(4) { padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 860px) {
+    .hero { padding: 6px 6px 0; }
+    .grid { grid-template-columns: 1fr; }
+    .copy, .board { grid-column: 1 / -1; }
+    .board { justify-self: stretch; max-width: none; margin-bottom: 8px; }
+    .board-in { grid-template-columns: 1fr 1fr; }
+    .board-top, .board-in > div.slot { grid-column: 1 / -1; }
+    .panel { min-height: 0; }
+    .l3 { left: 30%; width: 60%; }
+  }
+  @media (max-width: 560px) {
+    .board-in { grid-template-columns: 1fr; }
+    .board-in > a.slot:last-child { display: none; }
+    .features { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .features li, .features li + li { padding: 0; border: 0; }
+    .features li:nth-child(5) { display: none; }
+    .ctas .btn { flex: 1 1 auto; }
+  }
+</style>

@@ -1,0 +1,157 @@
+---
+import Icon from './Icon.astro';
+import ProjectCover from './ProjectCover.astro';
+import { ui, t, routes, type Lang } from '../data/i18n';
+import { projects, categories } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = ui[lang].work;
+const featured = projects.filter((p) => p.featured);
+const rest = projects.filter((p) => !p.featured);
+const catLabel = (id: string) => t(categories.find((c) => c.id === id)!.label, lang);
+---
+
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="kicker" data-reveal>{s.kicker}</p>
+      <h2 id="work-title" class="display" data-reveal>{s.title} <em>{s.titleEm}</em></h2>
+      <div class="filters" role="group" aria-label={s.filterLabel} data-reveal data-filters>
+        <button type="button" class="filter" aria-pressed="true" data-filter="all">{s.all} <sup>{projects.length}</sup></button>
+        {categories.map((c) => (
+          <button type="button" class="filter" aria-pressed="false" data-filter={c.id}>
+            {t(c.label, lang)} <sup>{projects.filter((p) => p.categories.includes(c.id)).length}</sup>
+          </button>
+        ))}
+      </div>
+    </header>
+
+    <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+    <ol class="featured">
+      {featured.map((p, i) => (
+        <li class:list={['feat', { flip: i % 2 === 1 }]} data-cats={p.categories.join(' ')} data-reveal>
+          <a class="feat-link glass" href={routes.project(lang, p.slug)}>
+            <ProjectCover project={p} lang={lang} sizes="(max-width: 860px) 100vw, 58vw" eager={i === 0} />
+            <div class="feat-body">
+              <p class="meta mono">
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                <span>{p.categories.map(catLabel).join(' · ')}</span>
+                {p.period && <span>{t(p.period, lang).split(' – ').pop()}</span>}
+              </p>
+              <h3 class="display feat-title">{t(p.title, lang)}</h3>
+              {p.badge && <span class="badge mono">★ {t(p.badge, lang)}</span>}
+              <p class="feat-short">{t(p.short, lang)}</p>
+              <ul class="stack">{p.stack.slice(0, 5).map((x) => <li>{x}</li>)}</ul>
+              <span class="cta">{s.view} <span class="cta-ic"><Icon name="arrow-ne" size={16} /></span></span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <ol class="grid">
+      {rest.map((p, i) => (
+        <li class="card" data-cats={p.categories.join(' ')} data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+          <a class="glass" href={routes.project(lang, p.slug)}>
+            <ProjectCover project={p} lang={lang} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <p class="meta mono">
+              <span>{p.categories.map(catLabel).join(' · ')}</span>
+              {p.period && <span>{t(p.period, lang).split(' – ').pop()}</span>}
+            </p>
+            <h3 class="card-title">{t(p.title, lang)} <Icon name="arrow-ne" size={18} /></h3>
+            <p class="card-short">{t(p.short, lang)}</p>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .section-head h2 { grid-column: 1 / span 7; }
+  .filters {
+    grid-column: 8 / -1; justify-self: end;
+    display: flex; flex-wrap: wrap; gap: 4px; padding: 5px;
+    border-radius: 26px; background: var(--glass-strong); border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  .filter {
+    height: 38px; padding: 0 15px; border-radius: 999px; cursor: pointer;
+    border: 0; background: transparent; color: var(--fg-2);
+    font-size: 0.88rem; transition: background 0.3s var(--ease-out), color 0.3s;
+  }
+  .filter sup { font-family: var(--font-mono); font-size: 0.62rem; opacity: 0.75; margin-left: 2px; }
+  .filter:hover { color: var(--fg); background: var(--bg-3); }
+  .filter[aria-pressed='true'] { background: var(--blue); color: var(--white); box-shadow: 0 8px 20px -10px rgb(5 147 198 / 0.9); }
+  @media (max-width: 860px) {
+    .section-head h2, .filters { grid-column: 1 / -1; }
+    .filters { justify-self: start; }
+  }
+
+  [hidden] { display: none !important; }
+
+  .featured { display: grid; gap: clamp(20px, 2.4vw, 32px); margin-bottom: clamp(20px, 2.4vw, 32px); }
+  .feat-link {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: center;
+    padding: clamp(10px, 1.2vw, 16px);
+    border-radius: var(--radius-l);
+    transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+  }
+  .feat-link:hover { transform: translateY(-4px); box-shadow: 0 1px 0 var(--white) inset, 0 30px 60px -24px rgb(5 147 198 / 0.5); }
+  .feat-link :global(.cover) { grid-column: 1 / span 7; aspect-ratio: 4 / 3; }
+  .feat-body { grid-column: 8 / -1; padding: clamp(8px, 2vw, 32px); }
+  .flip .feat-link :global(.cover) { grid-column: 6 / -1; order: 2; }
+  .flip .feat-body { grid-column: 1 / span 5; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--fg-3); font-size: 0.68rem; margin-bottom: 14px; }
+  .feat-title { font-size: var(--step-3); line-height: 1.02; margin-bottom: 18px; text-wrap: balance; }
+  .badge {
+    display: inline-flex; align-items: center; height: 26px; padding: 0 10px; margin-bottom: 18px;
+    border-radius: 999px; background: var(--pink); color: var(--white); font-size: 0.68rem;
+  }
+  .feat-short { color: var(--fg-2); margin-bottom: 20px; max-width: 46ch; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 26px; }
+  .stack li { font-family: var(--font-mono); font-size: 0.7rem; color: var(--fg-2); padding: 4px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); }
+  .cta { display: inline-flex; align-items: center; gap: 12px; font-weight: 500; }
+  .cta-ic {
+    display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--fg); color: var(--bg); transition: background 0.35s, transform 0.5s var(--ease-out);
+  }
+  .feat-link:hover .cta-ic { background: var(--pink); transform: rotate(45deg); }
+  .feat-link:hover :global(img), .card a:hover :global(img) { transform: scale(1.035); }
+  .feat-link:hover :global(.frame) { transform: translateY(-6px); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.4vw, 32px);
+  }
+  .card a {
+    display: flex; flex-direction: column; height: 100%;
+    padding: 10px 10px 22px; border-radius: var(--radius-l);
+    transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+  }
+  .card a:hover { transform: translateY(-4px); box-shadow: 0 1px 0 var(--white) inset, 0 30px 60px -24px rgb(5 147 198 / 0.5); }
+  .card :global(.cover) { margin-bottom: 18px; aspect-ratio: 4 / 3; }
+  .card .meta, .card-title, .card-short { padding-inline: 10px; }
+  .card .meta { margin-bottom: 8px; }
+  .card-title {
+    font-weight: 400; letter-spacing: -0.03em; font-size: var(--step-1); line-height: 1.15;
+    display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; text-wrap: balance;
+  }
+  .card-title :global(svg) { flex: none; margin-top: 3px; color: var(--fg-3); transition: transform 0.35s var(--ease-out), color 0.3s; }
+  .card a:hover .card-title :global(svg) { transform: translate(3px, -3px); color: var(--pink); }
+  .card-short { color: var(--fg-2); font-size: 0.93rem; line-height: 1.55; }
+
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .feat-link { grid-template-columns: 1fr; gap: 8px; }
+    .feat-link :global(.cover), .feat-body, .flip .feat-link :global(.cover), .flip .feat-body { grid-column: 1 / -1; order: 0; }
+    .feat-body { padding: 12px 8px 10px; }
+  }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>

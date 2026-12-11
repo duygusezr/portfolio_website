@@ -1,0 +1,42 @@
+---
+import { ui, t, type Lang } from '../data/i18n';
+import { toolbox } from '../data/profile';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = ui[lang].toolbox;
+---
+
+<section class="section toolbox" id="toolbox" aria-labelledby="tool-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="kicker" data-reveal>{s.kicker}</p>
+      <h2 id="tool-title" class="display" data-reveal>{s.title} <em>{s.titleEm}</em></h2>
+    </header>
+    <dl class="groups">
+      {toolbox.map((g, i) => (
+        <div class="group glass" data-reveal style={`--d:${(i % 4) * 0.05}s`}>
+          <dt class="mono">{t(g.group, lang)}</dt>
+          <dd><ul>{g.items.map((it) => <li>{it}</li>)}</ul></dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+  }
+  .group { padding: 22px 22px 24px; border-radius: var(--radius); }
+  dt { color: var(--fg-2); font-size: 0.7rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  dt::before { content: ''; width: 6px; height: 6px; border-radius: 2px; background: var(--blue); }
+  dd { margin: 0; }
+  dd ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  dd li { font-size: 0.86rem; color: var(--fg); padding: 4px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); }
+  @media (max-width: 1000px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .groups { grid-template-columns: 1fr; } }
+</style>

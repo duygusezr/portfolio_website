@@ -1,0 +1,139 @@
+---
+import { Picture } from 'astro:assets';
+import type { Project } from '../data/projects';
+import { t, type Lang } from '../data/i18n';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { project: p, lang, sizes = '(max-width: 860px) 100vw, 50vw', eager = false, class: cls } = Astro.props;
+const cover = p.cover;
+const kind = cover?.kind ?? 'scene';
+const widths = [480, 800, 1200, 1600];
+---
+
+<div class:list={['cover', `cover--${cover ? kind : 'motif'}`, { reeded: !cover || kind === 'ui' }, cls]}>
+  {cover && kind === 'ui' && (
+    <div class="frame">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+      <Picture
+        src={cover.src}
+        alt={t(cover.alt, lang)}
+        widths={widths}
+        sizes={sizes}
+        formats={['avif', 'webp']} fallbackFormat="jpg"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+        quality={72}
+      />
+    </div>
+  )}
+  {cover && kind === 'scene' && (
+    <Picture
+      src={cover.src}
+      alt={t(cover.alt, lang)}
+      widths={widths}
+      sizes={sizes}
+      formats={['avif', 'webp']} fallbackFormat="jpg"
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      quality={72}
+    />
+  )}
+  {!cover && (
+    <div class="motif on-blue" role="img" aria-label={t(p.name, lang)}>
+      <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id={`g-${p.slug}`} width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".09" />
+          </pattern>
+        </defs>
+        <rect width="400" height="250" fill={`url(#g-${p.slug})`} />
+        {p.motif === 'twin' && (
+          <g fill="none" stroke="currentColor" stroke-width="1.1">
+            <g opacity=".9">
+              <path d="M70 170 130 140 190 170 130 200Z" /><path d="M70 170v-50l60-30 60 30v50" /><path d="M130 140V90" /><path d="M70 120l60 20 60-20" />
+            </g>
+            <g stroke="var(--accent)" stroke-dasharray="3 4" opacity=".95">
+              <path d="M210 170 270 140 330 170 270 200Z" /><path d="M210 170v-50l60-30 60 30v50" /><path d="M270 140V90" /><path d="M210 120l60 20 60-20" />
+            </g>
+            <path d="M190 145h20" stroke="var(--accent)" />
+            <circle cx="200" cy="145" r="3" fill="var(--accent)" stroke="none" />
+          </g>
+        )}
+        {p.motif === 'route' && (
+          <g fill="none" stroke-width="1.2">
+            <path d="M40 200c40-30 60-110 120-100s60 70 110 50 60-90 100-110" stroke="var(--accent)" stroke-dasharray="5 5" />
+            <g stroke="currentColor" opacity=".35"><circle cx="160" cy="100" r="34" /><circle cx="160" cy="100" r="58" /></g>
+            <g fill="var(--accent)" stroke="none"><circle cx="40" cy="200" r="4" /><circle cx="370" cy="40" r="4" /></g>
+            <path d="M265 145l8-14 8 14-8-4z" fill="currentColor" stroke="none" />
+          </g>
+        )}
+        {p.motif === 'radar' && (
+          <g fill="none" stroke="currentColor" stroke-width="1.1" transform="translate(200 132)">
+            <circle r="30" opacity=".5" /><circle r="62" opacity=".35" /><circle r="94" opacity=".22" />
+            <path d="M0 0 80-48A94 94 0 0 1 92 18Z" fill="var(--accent)" fill-opacity=".18" stroke="var(--accent)" />
+            <rect x="40" y="-26" width="30" height="22" stroke="var(--accent)" />
+            <circle r="3" fill="currentColor" stroke="none" />
+          </g>
+        )}
+      </svg>
+      <span class="motif-label mono">{t(p.name, lang)}</span>
+    </div>
+  )}
+</div>
+
+<style>
+  .cover {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius);
+    background: var(--bg-3);
+    isolation: isolate;
+  }
+  .cover :global(picture), .cover > :global(picture img) { display: block; width: 100%; height: 100%; }
+  .cover :global(img) {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease-out);
+  }
+  /* UI screenshots sit on a blue, light-washed glass stage */
+  .cover--ui {
+    background:
+      radial-gradient(60% 80% at 85% 10%, rgb(216 57 149 / 0.7), transparent 70%),
+      radial-gradient(40% 50% at 60% 0%, rgb(252 255 255 / 0.35), transparent 70%),
+      radial-gradient(70% 90% at 10% 100%, rgb(0 0 0 / 0.28), transparent 70%),
+      var(--blue);
+    display: grid;
+    padding: 7% 7% 0;
+    align-items: end;
+  }
+  .frame {
+    width: 100%;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(252 255 255 / 0.5);
+    transition: transform 1s var(--ease-out);
+  }
+  .frame :global(img) { aspect-ratio: 16 / 9.6; object-position: top; }
+  .chrome { display: flex; gap: 5px; padding: 8px 10px; background: rgb(252 255 255 / 0.85); }
+  .chrome i { width: 7px; height: 7px; border-radius: 50%; background: rgb(5 147 198 / 0.3); }
+  .chrome i:first-child { background: var(--pink); }
+  .motif {
+    position: absolute; inset: 0;
+    color: var(--white);
+    background:
+      radial-gradient(50% 70% at 75% 30%, rgb(216 57 149 / 0.6), transparent 70%),
+      radial-gradient(60% 80% at 0% 100%, rgb(0 0 0 / 0.22), transparent 70%),
+      var(--blue);
+    --accent: var(--white);
+  }
+  .motif svg { position: relative; z-index: 2; width: 100%; height: 100%; }
+  .motif-label { position: absolute; z-index: 2; left: 16px; bottom: 14px; color: rgb(252 255 255 / 0.9); font-size: 0.7rem; }
+</style>

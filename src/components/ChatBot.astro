@@ -1,0 +1,135 @@
+---
+import Icon from './Icon.astro';
+import { ui, t, routes, type Lang } from '../data/i18n';
+import { person } from '../data/profile';
+import { projects } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = ui[lang].chat;
+
+// Rule-based answers, generated from the same data as the site so they never drift.
+const tr = lang === 'tr';
+const projectList = projects.slice(0, 6).map((p) => t(p.name, lang)).join(', ');
+const answers = {
+  projects: tr
+    ? `Öne çıkan projeleri: ${projectList}. Hepsinin vaka çalışması “Çalışmalar” bölümünde.`
+    : `Highlights: ${projectList}. Each has a case study in the “Work” section.`,
+  experience: tr
+    ? `Şu an XRealm’de Software Developer. Daha önce TREX (dijital ikiz & VR), Bursa Büyükşehir Belediyesi CBS (İHA uçuş izin sistemi), Spell Factory ve Dijital Oyun Tasarım Topluluğu’nda yer aldı.`
+    : `She’s currently a Software Developer at XRealm. Before that: TREX (digital twin & VR), Bursa Metropolitan Municipality GIS (UAV flight permit system), Spell Factory and the Digital Game Design Society.`,
+  skills: tr
+    ? 'Python, C#, C++ ve JavaScript; LLM, RAG, LangChain ve agent mimarileri; Unity, Unreal Engine 5 ve Meta Quest; FastAPI, .NET, React; Blender ile 3B.'
+    : 'Python, C#, C++ and JavaScript; LLMs, RAG, LangChain and agent architectures; Unity, Unreal Engine 5 and Meta Quest; FastAPI, .NET, React; 3D in Blender.',
+  ai: tr
+    ? 'Yapay zekâ tarafında: 3B avatarlı rezervasyon asistanı (GPT-4.1-mini, tool calling), TEKNOFEST 2025 finalisti otonom müşteri asistanı ve çevrimdışı Türkçe RAG doküman asistanı.'
+    : 'On the AI side: a 3D-avatar booking assistant (GPT-4.1-mini, tool calling), the TEKNOFEST 2025 finalist autonomous customer assistant and an offline Turkish RAG document assistant.',
+  xr: tr
+    ? 'XR & oyun: VR afet eğitimi simülasyonu, fabrika dijital ikizi ve VR İSG eğitimi, UE5 Zombi FPS ve Brewing Bad.'
+    : 'XR & games: a VR disaster-training simulation, a factory digital twin with VR safety training, a UE5 Zombie FPS and Brewing Bad.',
+  award: tr
+    ? 'TEKNOFEST 2025 Türkçe Doğal Dil İşleme Yarışması’nda finalist oldu.'
+    : 'She was a finalist in the TEKNOFEST 2025 Turkish NLP Competition.',
+  contact: tr
+    ? `${person.email} adresinden ya da LinkedIn (duygusezrr) üzerinden ulaşabilirsiniz.`
+    : `You can reach her at ${person.email} or on LinkedIn (duygusezrr).`,
+  cv: tr ? `CV’yi buradan indirebilirsiniz: ${routes.cv(lang)}` : `You can download the CV here: ${routes.cv(lang)}`,
+  hello: tr
+    ? 'Selam! Projeler, deneyim, yetenekler ya da iletişim hakkında sorabilirsiniz.'
+    : 'Hello! Ask me about projects, experience, skills or contact details.',
+  fallback: tr
+    ? 'Bunu bilmiyorum — ben kural tabanlı küçük bir asistanım. Projeler, deneyim, yetenekler, ödüller ya da iletişim hakkında sorabilir misiniz?'
+    : 'I don’t know that one — I’m a small rule-based assistant. Could you ask about projects, experience, skills, awards or contact?',
+};
+const keywords: Record<string, string[]> = {
+  contact: ['iletişim', 'ulaş', 'mail', 'e-posta', 'eposta', 'contact', 'reach', 'email', 'linkedin', 'hire', 'işe'],
+  cv: ['cv', 'özgeçmiş', 'resume', 'résumé'],
+  award: ['ödül', 'teknofest', 'başarı', 'award', 'finalist', 'prize'],
+  experience: ['deneyim', 'tecrübe', 'çalış', 'staj', 'xrealm', 'trex', 'experience', 'work', 'job', 'intern', 'company'],
+  ai: ['yapay', 'zeka', 'zekâ', 'ai', 'llm', 'rag', 'nlp', 'agent', 'gpt'],
+  xr: ['vr', 'xr', 'ar', 'oyun', 'game', 'unity', 'unreal', 'ikiz', 'twin', 'simül', 'simulation', '3d', '3b', 'blender'],
+  skills: ['yetenek', 'beceri', 'teknoloji', 'dil', 'bil', 'skill', 'stack', 'tech', 'language', 'know'],
+  projects: ['proje', 'proj', 'yaptı', 'portfolyo', 'project', 'portfolio', 'built', 'made'],
+  hello: ['merhaba', 'selam', 'hey', 'hello', 'hi'],
+};
+const config = { answers, keywords, typing: s.typing };
+---
+
+<div class="chat" data-chat>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-toggle>
+    <Icon name="chat" size={22} />
+    <span class="sr-only">{s.open}</span>
+  </button>
+
+  <div class="panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden data-chat-panel>
+    <header>
+      <div>
+        <p id="chat-title" class="title">{s.title}</p>
+        <p class="sub mono">{s.subtitle}</p>
+      </div>
+      <button type="button" class="close" data-chat-close><Icon name="close" size={18} /><span class="sr-only">{ui[lang].close}</span></button>
+    </header>
+    <div class="log" role="log" aria-live="polite" data-chat-log>
+      <p class="msg bot">{s.greeting}</p>
+    </div>
+    <div class="suggest" data-chat-suggest>
+      {s.suggestions.map((q) => <button type="button">{q}</button>)}
+    </div>
+    <form class="input" data-chat-form>
+      <label for="chat-input" class="sr-only">{s.placeholder}</label>
+      <input id="chat-input" type="text" autocomplete="off" placeholder={s.placeholder} maxlength="300" />
+      <button type="submit"><Icon name="send" size={18} /><span class="sr-only">{s.send}</span></button>
+    </form>
+  </div>
+  <script type="application/json" data-chat-config set:html={JSON.stringify(config)} />
+</div>
+
+<style>
+  .chat { position: fixed; right: clamp(14px, 2.4vw, 28px); bottom: clamp(14px, 2.4vw, 28px); z-index: 40; }
+  .toggle {
+    width: 56px; height: 56px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center;
+    background: radial-gradient(70% 70% at 80% 85%, rgb(216 57 149 / 0.75), transparent 70%), var(--blue); color: var(--white);
+    border: 1px solid rgb(252 255 255 / 0.6);
+    box-shadow: 0 1px 0 rgb(252 255 255 / 0.5) inset, 0 14px 30px -10px rgb(5 147 198 / 0.8);
+    transition: transform 0.35s var(--ease-out), box-shadow 0.3s;
+  }
+  @media (max-width: 560px) { .toggle { width: 50px; height: 50px; } .panel { bottom: 62px; } }
+  .toggle:hover { transform: scale(1.06); box-shadow: 0 1px 0 rgb(252 255 255 / 0.5) inset, 0 18px 40px -10px rgb(216 57 149 / 0.7); }
+  .toggle[aria-expanded='true'] { transform: rotate(-8deg); }
+  .panel {
+    position: absolute; right: 0; bottom: 70px;
+    width: min(380px, calc(100vw - 28px));
+    height: min(540px, calc(100svh - 120px));
+    display: flex; flex-direction: column;
+    background: rgb(252 255 255 / 0.94);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    border: 1px solid var(--white); border-radius: var(--radius-l);
+    box-shadow: 0 1px 0 var(--white) inset, 0 40px 80px -24px rgb(5 147 198 / 0.55);
+    overflow: hidden;
+    transform-origin: bottom right;
+    animation: pop 0.4s var(--ease-out);
+  }
+  .panel[hidden] { display: none; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(6px); } }
+  header {
+    display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; color: var(--white);
+    background: radial-gradient(60% 140% at 90% 0%, rgb(216 57 149 / 0.7), transparent 70%), var(--blue);
+  }
+  .title { font-weight: 400; letter-spacing: -0.03em; font-size: 1.3rem; line-height: 1; }
+  .sub { color: rgb(252 255 255 / 0.9); font-size: 0.64rem; margin-top: 5px; }
+  .close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgb(252 255 255 / 0.4); background: rgb(252 255 255 / 0.15); color: var(--white); cursor: pointer; display: grid; place-items: center; }
+  .log { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+  .log :global(.msg) { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 0.92rem; line-height: 1.45; }
+  .log :global(.bot) { background: var(--white); border: 1px solid var(--line); border-bottom-left-radius: 4px; align-self: flex-start; }
+  .log :global(.bot a) { color: var(--fg); text-decoration: underline; }
+  .log :global(.user) { background: var(--bg-3); color: var(--fg); border-bottom-right-radius: 4px; align-self: flex-end; }
+  .log :global(.typing) { color: var(--fg-3); font-style: italic; }
+  .suggest { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 18px 12px; }
+  .suggest button { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--white); color: var(--fg-2); font-size: 0.8rem; cursor: pointer; }
+  .suggest button:hover { color: var(--white); border-color: var(--blue); background: var(--blue); }
+  .input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+  .input input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--white); font-size: 16px; }
+  .input input:focus-visible { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgb(5 147 198 / 0.2); }
+  .input button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--pink); color: var(--white); cursor: pointer; display: grid; place-items: center; }
+</style>

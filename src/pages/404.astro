@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { ui } from '../data/i18n';
+const tr = ui.tr.notFound;
+const en = ui.en.notFound;
+---
+
+<Base lang="tr" title="404 — Duygu Sezer" description={tr.body} altPath="/en/" noindex>
+  <section class="nf-outer"><div class="panel on-blue reeded"><div class="lights" aria-hidden="true"><span class="light light--pink n1"></span><span class="light light--white n2"></span></div><div class="nf wrap">
+    <p class="code display" aria-hidden="true">4<em>0</em>4</p>
+    <h1 class="display">{tr.title}</h1>
+    <p class="muted">{tr.body}</p>
+    <p class="muted en" lang="en">{en.title} {en.body}</p>
+    <div class="ctas">
+      <a class="btn btn--primary" href="/"><Icon name="arrow-left" /> {tr.home}</a>
+      <a class="btn btn--glass" href="/en/" lang="en">{en.home} <Icon name="arrow" /></a>
+    </div>
+  </div></div></section>
+</Base>
+
+<style>
+  .nf-outer { padding: 10px; }
+  .panel { border-radius: clamp(22px, 2.6vw, 36px); background: var(--blue); }
+  .n1 { width: 40%; height: 80%; right: 10%; top: 10%; opacity: 0.8; }
+  .n2 { width: 16%; height: 40%; right: 20%; top: 20%; opacity: 0.5; }
+  .nf { min-height: calc(100svh - 20px); display: grid; align-content: center; gap: 18px; padding-top: var(--header-h); padding-bottom: 40px; }
+  .code { font-size: clamp(7rem, 26vw, 20rem); line-height: 0.8; }
+  h1 { font-size: var(--step-3); max-width: 20ch; }
+  .muted { color: var(--fg-2); }
+  .en { font-size: 0.9rem; }
+  .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+</style>

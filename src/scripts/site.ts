@@ -1,0 +1,194 @@
+/* Site-wide progressive enhancement. Everything works without JS; this adds polish. */
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Header: solid on scroll, hide on scroll down ---------- */
+const header = document.querySelector<HTMLElement>('[data-header]');
+if (header) {
+  let lastY = window.scrollY;
+  let ticking = false;
+  const update = () => {
+    const y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 24);
+    header.classList.toggle('on-blue', y <= 24);
+    const menuOpen = document.documentElement.classList.contains('menu-open');
+    header.classList.toggle('is-hidden', !menuOpen && y > 400 && y > lastY + 4);
+    if (y < lastY - 4 || y < 400) header.classList.remove('is-hidden');
+    lastY = y;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  update();
+  // Keep header visible when keyboard focus moves into it
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+}
+
+/* ---------- Scroll spy for the glass nav ---------- */
+const spyLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy]'));
+const spyTargets = spyLinks.map((a) => document.getElementById(a.dataset.spy!)).filter(Boolean) as HTMLElement[];
+if (spyTargets.length && 'IntersectionObserver' in window) {
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      spyLinks.forEach((a) => a.setAttribute('aria-current', String(a.dataset.spy === e.target.id)));
+    }
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  spyTargets.forEach((t) => spy.observe(t));
+}
+
+/* ---------- Mobile menu (focus-trapped dialog) ---------- */
+const menu = document.querySelector<HTMLElement>('[data-menu]');
+const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+if (menu && openBtn && closeBtn) {
+  const focusables = () => Array.from(menu.querySelectorAll<HTMLElement>('a, button'));
+  const open = () => {
+    menu.hidden = false;
+    requestAnimationFrame(() => menu.classList.add('is-open'));
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('menu-open');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  };
+  const close = (restoreFocus = true) => {
+    menu.classList.remove('is-open');
+    menu.hidden = true;
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('menu-open');
+    document.body.style.overflow = '';
+    if (restoreFocus) openBtn.focus();
+  };
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', () => close());
+  menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => close(false)));
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      const f = focusables();
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.matchMedia('(min-width: 921px)').addEventListener('change', (m) => { if (m.matches && !menu.hidden) close(false); });
+}
+
+/* ---------- Reveal on scroll ---------- */
+const revealables = document.querySelectorAll<HTMLElement>('[data-reveal]');
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  revealables.forEach((el) => io.observe(el));
+} else {
+  revealables.forEach((el) => el.classList.add('is-in'));
+}
+
+/* ---------- Project filters ---------- */
+const filterGroup = document.querySelector<HTMLElement>('[data-filters]');
+if (filterGroup) {
+  const buttons = Array.from(filterGroup.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#work [data-cats]'));
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  const isTr = document.documentElement.lang === 'tr';
+  const apply = (filter: string) => {
+    let shown = 0;
+    for (const item of items) {
+      const match = filter === 'all' || (item.dataset.cats ?? '').split(' ').includes(filter);
+      item.hidden = !match;
+      if (match) { shown++; item.classList.add('is-in'); }
+    }
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    if (status) status.textContent = isTr ? `${shown} proje gösteriliyor` : `Showing ${shown} projects`;
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')));
+}
+
+/* ---------- Copy e-mail ---------- */
+document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+  const label = btn.querySelector('span');
+  const original = label?.textContent ?? '';
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+      if (label) label.textContent = btn.dataset.copiedLabel ?? '✓';
+      setTimeout(() => { if (label) label.textContent = original; }, 1800);
+    } catch {
+      window.location.href = `mailto:${btn.dataset.copy}`;
+    }
+  });
+});
+
+/* ---------- Click-to-load embeds (YouTube / Sketchfab) ---------- */
+document.querySelectorAll<HTMLButtonElement>('[data-embed-src]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = btn.dataset.embedSrc!;
+    iframe.title = btn.dataset.embedTitle ?? '';
+    iframe.allow = 'accelerometer; autoplay; encrypted-media; fullscreen; gyroscope; picture-in-picture; xr-spatial-tracking';
+    iframe.allowFullscreen = true;
+    iframe.className = 'embed-frame';
+    btn.replaceWith(iframe);
+    iframe.focus();
+  });
+});
+
+/* ---------- Duygu-Bot (rule-based) ---------- */
+const chat = document.querySelector<HTMLElement>('[data-chat]');
+if (chat) {
+  const toggle = chat.querySelector<HTMLButtonElement>('[data-chat-toggle]')!;
+  const panel = chat.querySelector<HTMLElement>('[data-chat-panel]')!;
+  const close = chat.querySelector<HTMLButtonElement>('[data-chat-close]')!;
+  const log = chat.querySelector<HTMLElement>('[data-chat-log]')!;
+  const form = chat.querySelector<HTMLFormElement>('[data-chat-form]')!;
+  const input = form.querySelector('input')!;
+  const suggest = chat.querySelector<HTMLElement>('[data-chat-suggest]')!;
+  const config = JSON.parse(chat.querySelector('[data-chat-config]')!.textContent || '{}') as {
+    answers: Record<string, string>;
+    keywords: Record<string, string[]>;
+    typing: string;
+  };
+
+  const setOpen = (open: boolean) => {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) input.focus(); else toggle.focus();
+  };
+  toggle.addEventListener('click', () => setOpen(Boolean(panel.hidden)));
+  close.addEventListener('click', () => setOpen(false));
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+  const add = (text: string, who: 'bot' | 'user', extra = '') => {
+    const p = document.createElement('p');
+    p.className = `msg ${who} ${extra}`.trim();
+    p.textContent = text;
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  };
+
+  const normalize = (str: string) => str.toLocaleLowerCase(document.documentElement.lang).replace(/[^\p{L}\p{N}\s-]/gu, ' ');
+  const reply = (question: string) => {
+    const tokens = normalize(question).split(/\s+/).filter(Boolean);
+    for (const [intent, words] of Object.entries(config.keywords)) {
+      const hit = words.some((w) => tokens.some((tok) => (w.length <= 3 ? tok === w : tok.startsWith(w))));
+      if (hit) return config.answers[intent];
+    }
+    return config.answers.fallback;
+  };
+
+  const ask = (q: string) => {
+    const text = q.trim();
+    if (!text) return;
+    add(text, 'user');
+    input.value = '';
+    const typing = add(config.typing, 'bot', 'typing');
+    setTimeout(() => { typing.remove(); add(reply(text), 'bot'); }, reduceMotion ? 0 : 450);
+  };
+  form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
+  suggest.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => ask(b.textContent ?? '')));
+}

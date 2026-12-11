@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+import { ui, routes, type Lang } from '../data/i18n';
+import { person } from '../data/profile';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = ui[lang].contact;
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="panel on-blue reeded">
+    <div class="lights" aria-hidden="true"><span class="light light--deep c1"></span><span class="light light--pink c2"></span><span class="light light--white c3"></span></div>
+  <div class="wrap inner">
+    <p class="kicker" data-reveal>{s.kicker}</p>
+    <h2 id="contact-title" class="display title" data-reveal>{s.title} <em>{s.titleEm}</em></h2>
+    <div class="row">
+      <p class="lead" data-reveal>{s.lead}</p>
+      <div class="mail" data-reveal>
+        <a class="address" href={`mailto:${person.email}`}>{person.email.split('@')[0]}<wbr />@{person.email.split('@')[1]}</a>
+        <div class="mail-actions">
+          <a class="btn btn--primary" href={`mailto:${person.email}`}><Icon name="mail" /> {s.email}</a>
+          <button class="btn btn--glass" type="button" data-copy={person.email} data-copied-label={s.copied}>
+            <Icon name="copy" /> <span>{s.copy}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <ul class="socials glass" data-reveal>
+      {person.socials.map((so) => (
+        <li>
+          <a href={so.href} target="_blank" rel="noopener me">
+            <Icon name={so.id as 'github'} size={20} />
+            <span class="label">{so.label}</span>
+            <span class="handle mono">{so.handle}</span>
+            <Icon name="arrow-ne" size={16} class="ne" />
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={routes.cv(lang)} target="_blank" rel="noopener">
+          <Icon name="download" size={20} />
+          <span class="label">{ui[lang].cvLong}</span>
+          <span class="handle mono">PDF</span>
+          <Icon name="arrow-ne" size={16} class="ne" />
+        </a>
+      </li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<style>
+  .contact { padding: clamp(40px, 6vw, 80px) 10px 0; }
+  .panel {
+    max-width: 1680px; margin-inline: auto;
+    border-radius: clamp(22px, 2.6vw, 36px);
+    background: var(--blue);
+  }
+  .inner { padding-block: clamp(64px, 9vw, 130px) clamp(20px, 3vw, 32px); }
+  .c1 { width: 60%; height: 100%; right: -20%; top: 0; opacity: 0.85; }
+  .c2 { width: 36%; height: 90%; left: 20%; top: 20%; opacity: 0.75; filter: blur(80px); animation-duration: 15s; }
+  .c3 { width: 18%; height: 50%; left: 30%; top: 10%; opacity: 0.4; animation-duration: 12s; }
+  .title { font-size: clamp(2.8rem, 1.4rem + 6.6vw, 8.6rem); line-height: 0.95; margin: 22px 0 clamp(36px, 5vw, 64px); text-wrap: balance; }
+  .row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; margin-bottom: clamp(48px, 7vw, 96px); }
+  .row .lead { grid-column: 1 / span 5; }
+  .mail { grid-column: 7 / -1; display: grid; gap: 18px; justify-items: start; }
+  .address { font-weight: 300; letter-spacing: -0.04em; font-size: clamp(1.5rem, 0.9rem + 2.6vw, 3.1rem); line-height: 1.1; overflow-wrap: anywhere; }
+  .address:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  .mail-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .socials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 22px; padding: 6px; gap: 6px; }
+  .socials a {
+    display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; gap: 2px 14px;
+    align-items: center; padding: 16px 18px; border-radius: 16px;
+    transition: background 0.3s;
+  }
+  .socials a:hover { background: rgb(252 255 255 / 0.16); }
+  .socials :global(svg:first-child) { grid-row: span 2; }
+  .label { font-weight: 500; }
+  .handle { grid-column: 2; color: var(--fg-3); font-size: 0.68rem; text-transform: none; }
+  .socials :global(.ne) { grid-column: 3; grid-row: 1 / span 2; color: var(--fg-3); transition: transform 0.3s var(--ease-out), color 0.3s; }
+  .socials a:hover :global(.ne) { transform: translate(3px, -3px); color: var(--fg); }
+  @media (max-width: 1100px) { .row .lead, .mail { grid-column: 1 / -1; } }
+  @media (max-width: 900px) {
+    .contact { padding-inline: 6px; }
+    .socials { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) { .socials { grid-template-columns: 1fr; } }
+</style>
