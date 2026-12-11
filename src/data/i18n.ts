@@ -75,8 +75,8 @@ export const ui = {
     about: {
       kicker: 'Hakkımda',
       body: [
-        'Bursa Uludağ Üniversitesi Bilgisayar Mühendisliği mezunuyum; yapay zekâ odaklı bir full-stack geliştiriciyim.',
-        'LLM, RAG ve agent sistemleri, YOLOv8 ile görüntü işleme, FastAPI ve .NET backend’leri, React arayüzleri ve Flutter mobil uygulamalar geliştiriyorum. Unity ve Unreal Engine 5 ile XR ve oyun projelerim de var.',
+        'Bursa Uludağ Üniversitesi Bilgisayar Mühendisliği mezunuyum. Kariyerimi yapay zekâ üzerine kuruyorum: LLM, RAG ve agent sistemleri geliştiriyor, yapay zekâ modelleri ve görüntü işleme (YOLOv8 ve OpenCV ile nesne algılama, OCR) üzerine çalışıyorum.',
+        'Aynı zamanda full-stack geliştiriciyim. FastAPI ve .NET ile backend servisleri, React ile web arayüzleri yazıyor, PostgreSQL ile veri katmanını kuruyor ve mobil uygulamalar geliştiriyorum. XR ve oyun projelerindeki deneyimimi de kullanıcıların gerçekten etkileşime girdiği ürünlere taşıyorum.',
       ],
       languages: 'Diller',
       languagesValue: 'Türkçe (anadil) · İngilizce (ileri)',
@@ -187,8 +187,8 @@ export const ui = {
     about: {
       kicker: 'About',
       body: [
-        'I’m a Computer Engineering graduate of Bursa Uludağ University and an AI-focused full-stack developer.',
-        'I build LLM, RAG and agent systems, computer vision with YOLOv8, FastAPI and .NET backends, React front ends and Flutter mobile apps. I also make XR and game projects with Unity and Unreal Engine 5.',
+        'I’m a Computer Engineering graduate of Bursa Uludağ University, building my career around AI: I develop LLM, RAG and agent systems and work on AI models and computer vision (object detection with YOLOv8 and OpenCV, OCR).',
+        'I’m also a full-stack developer. I write backend services with FastAPI and .NET, web interfaces with React, build the data layer on PostgreSQL and develop mobile apps. My XR and game experience goes into products people genuinely interact with.',
       ],
       languages: 'Languages',
       languagesValue: 'Turkish (native) · English (advanced)',
