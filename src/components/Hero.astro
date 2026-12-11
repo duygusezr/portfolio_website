@@ -31,6 +31,7 @@ const features = tr
         <span class="light light--sky l2"></span>
         <span class="light light--pink l3"></span>
         <span class="light light--white l4"></span>
+        <span class="light light--pink l6"></span>
         <span class="light light--pink l5" data-follow></span>
       </div>
 
@@ -85,11 +86,12 @@ const features = tr
 
   /* Light field — the "motion-blurred subject" of the composition */
   .l1 { width: 60%; height: 90%; left: -18%; top: 10%; opacity: 0.9; animation-duration: 22s; }
-  .l2 { width: 55%; height: 70%; right: -10%; top: -20%; opacity: 0.7; animation-duration: 20s; animation-delay: -6s; }
+  .l2 { width: 55%; height: 70%; right: -10%; top: -20%; opacity: 0.6; animation-duration: 20s; animation-delay: -6s; }
   .l3 { width: 32%; height: 86%; left: 45%; top: 4%; opacity: 1; filter: blur(64px); animation-duration: 16s; border-radius: 40% 60% 55% 45%; }
   .l4 { width: 16%; height: 46%; left: 55%; top: 4%; opacity: 0.5; filter: blur(50px); animation-duration: 14s; animation-delay: -3s; }
+  .l6 { width: 30%; height: 40%; left: -6%; bottom: -14%; opacity: 0.55; filter: blur(70px); animation-duration: 24s; animation-delay: -9s; }
   .l5 { width: 26vw; height: 26vw; left: 0; top: 0; opacity: 0; filter: blur(80px); animation: none; transition: opacity 0.8s; }
-  .panel:hover .l5 { opacity: 0.5; }
+  .panel:hover .l5 { opacity: 0.7; }
 
   .grid {
     display: grid;
@@ -100,7 +102,7 @@ const features = tr
   }
   .copy { grid-column: 1 / span 8; padding-bottom: clamp(16px, 3vh, 40px); }
   .kicker { color: var(--fg-2); }
-  .kicker::before { background: var(--white); box-shadow: 0 0 0 4px rgb(252 255 255 / 0.2); }
+  .kicker::before { background: var(--pink); box-shadow: 0 0 0 4px rgb(216 57 149 / 0.35), 0 0 14px var(--pink); }
   .title {
     font-size: var(--step-5);
     margin: 20px 0 26px;
@@ -125,6 +127,12 @@ const features = tr
   .features strong { font-weight: 500; }
   .features p span { color: var(--fg-3); }
 
+  /* As the page scrolls on, the hero recedes like a card being set down */
+  @supports (animation-timeline: view()) {
+    .js .frame-wrap { animation: heroOut linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; transform-origin: 50% 0; }
+    @keyframes heroOut { to { transform: scale(0.92); opacity: 0.35; filter: blur(2px); } }
+  }
+  @media (prefers-reduced-motion: reduce) { .js .frame-wrap { animation: none; } }
   .js .hero-in { animation: heroIn 1.1s var(--ease-out) both; animation-delay: calc(var(--i) * 0.09s + 0.1s); }
   @keyframes heroIn { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } }
 

@@ -9,13 +9,13 @@ const s = ui[lang].toolbox;
 
 <section class="section toolbox" id="toolbox" aria-labelledby="tool-title">
   <div class="wrap">
-    <header class="section-head">
+    <header class="section-head section-head--center">
       <p class="kicker" data-reveal>{s.kicker}</p>
       <h2 id="tool-title" class="display" data-reveal>{s.title} <em>{s.titleEm}</em></h2>
     </header>
     <dl class="groups">
       {toolbox.map((g, i) => (
-        <div class="group glass" data-reveal style={`--d:${(i % 4) * 0.05}s`}>
+        <div class="group glass scroll-rise" style={`--d:${(i % 4) * 0.05}s`}>
           <dt class="mono">{t(g.group, lang)}</dt>
           <dd><ul>{g.items.map((it) => <li>{it}</li>)}</ul></dd>
         </div>

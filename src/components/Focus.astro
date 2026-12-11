@@ -10,7 +10,7 @@ const s = ui[lang].focus;
 
 <section class="section focus" id="focus" aria-labelledby="focus-title">
   <div class="wrap">
-    <header class="section-head">
+    <header class="section-head section-head--center">
       <p class="kicker" data-reveal>{s.kicker}</p>
       <h2 id="focus-title" class="display" data-reveal>{s.title} <em>{s.titleEm}</em></h2>
       <p class="lead" data-reveal>{s.lead}</p>
@@ -18,7 +18,7 @@ const s = ui[lang].focus;
 
     <ol class="rows">
       {disciplines.map((d, i) => (
-        <li class="row glass" data-reveal style={`--d:${Math.min(i, 4) * 0.04}s`}>
+        <li class="row glass scroll-rise" style={`--d:${Math.min(i, 4) * 0.04}s`}>
           <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="name display">{t(d.name, lang)}</h3>
           <p class="blurb">{t(d.blurb, lang)}</p>

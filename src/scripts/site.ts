@@ -76,6 +76,10 @@ if (menu && openBtn && closeBtn) {
 }
 
 /* ---------- Reveal on scroll ---------- */
+// Browsers without scroll-driven animations get the IO reveal on product stages instead
+if (!CSS.supports('animation-timeline: view()')) {
+  document.querySelectorAll<HTMLElement>('.scroll-zoom, .scroll-rise').forEach((el) => el.setAttribute('data-reveal', ''));
+}
 const revealables = document.querySelectorAll<HTMLElement>('[data-reveal]');
 if (!reduceMotion && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {
@@ -95,6 +99,8 @@ if (filterGroup) {
   const items = Array.from(document.querySelectorAll<HTMLElement>('#work [data-cats]'));
   const status = document.querySelector<HTMLElement>('[data-filter-status]');
   const isTr = document.documentElement.lang === 'tr';
+  const moreHead = document.querySelector<HTMLElement>('[data-more-head]');
+  const tiles = items.filter((i) => i.classList.contains('tile'));
   const apply = (filter: string) => {
     let shown = 0;
     for (const item of items) {
@@ -102,10 +108,20 @@ if (filterGroup) {
       item.hidden = !match;
       if (match) { shown++; item.classList.add('is-in'); }
     }
+    if (moreHead) moreHead.hidden = !tiles.some((tile) => !tile.hidden);
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
     if (status) status.textContent = isTr ? `${shown} proje gösteriliyor` : `Showing ${shown} projects`;
   };
-  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')));
+  // Same-document view transition: cards fade/slide into their new places
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
+  const root = document.documentElement;
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const run = () => apply(b.dataset.filter ?? 'all');
+    if (!doc.startViewTransition || reduceMotion) return run();
+    root.classList.add('vt-soft');
+    const done = () => root.classList.remove('vt-soft');
+    doc.startViewTransition(run).finished.then(done, done);
+  }));
 }
 
 /* ---------- Copy e-mail ---------- */
@@ -192,3 +208,29 @@ if (chat) {
   form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
   suggest.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => ask(b.textContent ?? '')));
 }
+
+/* ---------- Cover morph between the work list and a case study ---------- */
+// Cross-document view transitions: the clicked cover grows into the case-study hero.
+type VT = { finished: Promise<void>; ready: Promise<void>; updateCallbackDone: Promise<void> };
+const coverFor = (path: string) =>
+  document.querySelector<HTMLElement>(`#work a[href="${path}"] .cover`);
+const tag = (el: HTMLElement | null, vt: VT) => {
+  if (!el) return;
+  el.style.viewTransitionName = 'cover';
+  // finished rejects when the browser skips the transition — clear the name either way
+  const clear = () => { el.style.viewTransitionName = ''; };
+  vt.finished.then(clear, clear);
+  vt.ready.catch(() => {}); vt.updateCallbackDone.catch(() => {});
+};
+window.addEventListener('pageswap', ((e: Event & { viewTransition?: VT; activation?: { entry?: { url: string } } }) => {
+  if (!e.viewTransition) return;
+  e.viewTransition.finished.catch(() => {}); e.viewTransition.ready.catch(() => {}); e.viewTransition.updateCallbackDone.catch(() => {});
+  if (!e.activation?.entry) return;
+  tag(coverFor(new URL(e.activation.entry.url).pathname), e.viewTransition);
+}) as EventListener);
+window.addEventListener('pagereveal', ((e: Event & { viewTransition?: VT }) => {
+  const nav = (window as unknown as { navigation?: { activation?: { from?: { url: string } } } }).navigation;
+  const from = nav?.activation?.from?.url;
+  if (!e.viewTransition || !from) return;
+  tag(coverFor(new URL(from).pathname), e.viewTransition);
+}) as EventListener);

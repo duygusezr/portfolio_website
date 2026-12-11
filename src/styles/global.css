@@ -18,25 +18,28 @@
   --fg: rgb(0 0 0 / 0.87);
   --fg-2: rgb(0 0 0 / 0.64);
   --fg-3: rgb(0 0 0 / 0.56);
-  --line: rgb(5 147 198 / 0.16);
+  --line: rgb(216 57 149 / 0.16);
   --line-strong: rgb(5 147 198 / 0.34);
 
   --accent: var(--pink);
   --accent-text: var(--pink);
   --accent-fill: var(--pink);
   --accent-soft: rgb(216 57 149 / 0.1);
+  --pink-soft: rgb(216 57 149 / 0.1);
+  --pink-glow: 0 18px 50px -16px rgb(216 57 149 / 0.55);
   --accent-ink: var(--white);
 
   /* Glass */
   --glass: rgb(252 255 255 / 0.58);
   --glass-strong: rgb(252 255 255 / 0.8);
   --glass-border: rgb(252 255 255 / 0.85);
-  --glass-shadow: 0 1px 0 rgb(252 255 255 / 0.9) inset, 0 18px 50px -18px rgb(5 147 198 / 0.32);
+  --glass-shadow: 0 1px 0 rgb(252 255 255 / 0.9) inset, 0 18px 50px -18px rgb(216 57 149 / 0.22), 0 10px 30px -18px rgb(5 147 198 / 0.3);
   --blur: blur(18px) saturate(1.6);
 
-  --radius-s: 8px;
-  --radius: 18px;
-  --radius-l: 28px;
+  --radius-s: 10px;
+  --radius: 22px;
+  --radius-l: 32px;
+  --radius-xl: clamp(28px, 3.2vw, 44px);
 
   --pad: clamp(18px, 4vw, 56px);
   --max: 1400px;
@@ -107,9 +110,9 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(40vw 40vw at 92% 18%, rgb(5 147 198 / 0.12), transparent 70%),
-    radial-gradient(34vw 34vw at 4% 62%, rgb(216 57 149 / 0.08), transparent 70%),
-    radial-gradient(30vw 30vw at 70% 96%, rgb(5 147 198 / 0.08), transparent 70%);
+    radial-gradient(42vw 42vw at 94% 16%, rgb(216 57 149 / 0.13), transparent 70%),
+    radial-gradient(38vw 38vw at 2% 58%, rgb(216 57 149 / 0.12), transparent 70%),
+    radial-gradient(34vw 34vw at 72% 98%, rgb(5 147 198 / 0.1), transparent 70%);
 }
 
 img, video, svg, canvas, iframe { display: block; max-width: 100%; }
@@ -149,8 +152,8 @@ ul, ol { padding: 0; list-style: none; }
   padding: 0.02em 0.16em 0.06em;
   margin-inline: -0.02em;
   border-radius: 0.22em;
-  background: linear-gradient(115deg, rgb(252 255 255 / 0.14), rgb(216 57 149 / 0.34));
-  box-shadow: 0 0 0 1px rgb(252 255 255 / 0.3) inset, 0 12px 30px -14px rgb(216 57 149 / 0.8);
+  background: linear-gradient(115deg, rgb(216 57 149 / 0.5), rgb(216 57 149 / 0.85));
+  box-shadow: 0 0 0 1px rgb(252 255 255 / 0.35) inset, 0 16px 40px -14px rgb(216 57 149 / 0.95);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -165,11 +168,16 @@ ul, ol { padding: 0; list-style: none; }
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--fg-2);
+  color: var(--fg);
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  box-shadow: 0 0 0 1px rgb(216 57 149 / 0.18) inset;
 }
+.on-blue .kicker { background: rgb(252 255 255 / 0.14); box-shadow: 0 0 0 1px rgb(252 255 255 / 0.28) inset; }
 .kicker::before {
   content: '';
   width: 7px;
@@ -197,16 +205,27 @@ ul, ol { padding: 0; list-style: none; }
   align-items: end;
   margin-bottom: clamp(36px, 5.5vw, 72px);
 }
-.section-head > .kicker { grid-column: 1 / -1; }
+.section-head > .kicker { grid-column: 1 / -1; justify-self: start; }
 .section-head h2 { grid-column: 1 / span 8; font-size: var(--step-4); }
 .section-head .lead { grid-column: 9 / -1; font-size: var(--step-0); }
 @media (max-width: 860px) {
   .section-head h2, .section-head .lead { grid-column: 1 / -1; }
 }
+/* Centred, product-first heading (Apple-style) */
+.section-head--center {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px;
+}
+.section-head--center h2 { max-width: 18ch; text-wrap: balance; }
+.section-head--center .lead { max-width: 52ch; font-size: var(--step-1); }
 
 /* Tinted band (was "paper") */
 .paper {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 7%, var(--white)), color-mix(in srgb, var(--blue) 3%, var(--white)) 40%, color-mix(in srgb, var(--blue) 7%, var(--white)));
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgb(216 57 149 / 0.12), transparent 70%),
+    radial-gradient(50% 35% at 0% 60%, rgb(216 57 149 / 0.1), transparent 70%),
+    linear-gradient(180deg, var(--white), color-mix(in srgb, var(--blue) 5%, var(--white)) 18%, color-mix(in srgb, var(--pink) 4%, var(--white)) 60%, var(--white));
+  border-radius: var(--radius-xl);
+  margin-inline: 10px;
   --bg-2: var(--white);
   --paper-2: var(--glass-strong);
   --ink: var(--fg);
@@ -291,9 +310,11 @@ ul, ol { padding: 0; list-style: none; }
   box-shadow: 0 10px 30px -10px rgb(216 57 149 / 0.7);
 }
 .btn--primary:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); box-shadow: none; }
-/* On blue the loud colour is reserved; primary becomes a white pill */
-.on-blue .btn--primary { background: var(--white); border-color: var(--white); color: rgb(0 0 0 / 0.87); box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.3); }
-.on-blue .btn--primary:hover { background: var(--pink); border-color: var(--pink); color: var(--white); }
+/* On blue the loud colour does the work: a hot-pink pill with a soft glow */
+.on-blue .btn--primary { background: var(--pink); border-color: var(--pink); color: var(--white); box-shadow: 0 16px 40px -12px rgb(216 57 149 / 0.85), 0 0 0 1px rgb(252 255 255 / 0.25) inset; }
+.on-blue .btn--primary:hover { background: var(--white); border-color: var(--white); color: rgb(0 0 0 / 0.87); }
+.btn--soft { background: var(--pink-soft); border-color: rgb(216 57 149 / 0.24); }
+.btn--soft:hover { background: var(--pink); border-color: var(--pink); color: var(--white); }
 .btn--glass {
   background: var(--glass); border-color: var(--glass-border);
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
@@ -366,6 +387,55 @@ ul, ol { padding: 0; list-style: none; }
   100% { box-shadow: 0 0 0 0 rgb(216 57 149 / 0); }
 }
 
+/* ---------- Transitions --------------------------------------------------- */
+
+/* Pink reading-progress bar driven by scroll (no JS) */
+.progress {
+  position: fixed; inset: 0 0 auto; height: 3px; z-index: 80; pointer-events: none;
+  background: linear-gradient(90deg, var(--pink), var(--blue));
+  transform-origin: 0 50%; transform: scaleX(0);
+  border-radius: 0 3px 3px 0;
+}
+@supports (animation-timeline: scroll()) {
+  .progress { animation: progress linear both; animation-timeline: scroll(root); }
+  @keyframes progress { to { transform: scaleX(1); } }
+}
+
+/* Product stage: grows into the centre as it scrolls into view */
+@supports (animation-timeline: view()) {
+  .js .scroll-zoom {
+    animation: scrollZoom linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 42%;
+  }
+  .js .scroll-rise {
+    animation: scrollRise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+  @keyframes scrollZoom {
+    from { transform: scale(0.82) translateY(60px); opacity: 0.2; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes scrollRise {
+    from { transform: translateY(46px) scale(0.97); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+}
+
+/* Cross-document page transitions (Chrome/Edge/Safari 18+; others navigate normally) */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(root) { animation: 0.35s cubic-bezier(0.4, 0, 1, 1) both vtOut; }
+::view-transition-new(root) { animation: 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both vtIn; }
+@keyframes vtOut { to { opacity: 0; transform: scale(0.985); filter: blur(4px); } }
+@keyframes vtIn { from { opacity: 0; transform: scale(1.015); filter: blur(4px); } }
+/* In-page swaps (project filter): a plain soft cross-fade */
+html.vt-soft::view-transition-old(root) { animation: 0.22s ease-out both vtFadeOut; }
+html.vt-soft::view-transition-new(root) { animation: 0.4s cubic-bezier(0.22, 1, 0.36, 1) both vtFadeIn; }
+@keyframes vtFadeOut { to { opacity: 0; } }
+@keyframes vtFadeIn { from { opacity: 0; transform: translateY(10px); } }
+
 /* Reveal on scroll — only when JS is available (html.js) */
 .js [data-reveal] {
   opacity: 0;
@@ -377,6 +447,8 @@ ul, ol { padding: 0; list-style: none; }
 .js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .js .scroll-zoom, .js .scroll-rise { animation: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
