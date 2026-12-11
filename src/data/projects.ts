@@ -16,6 +16,10 @@ import teaClay from '../assets/projects/golden-hour-tea-clay.png';
 import injection from '../assets/projects/injection-machine.jpg';
 import guideRoi from '../assets/projects/guide-roi.jpg';
 import piyasaHub from '../assets/projects/piyasa-hub.jpg';
+import ucusDashboard from '../assets/projects/ucus-dashboard.jpg';
+import ucusMap from '../assets/projects/ucus-map.jpg';
+import ucusFr19 from '../assets/projects/ucus-fr19.jpg';
+import ucusUavForm from '../assets/projects/ucus-uav-form.jpg';
 import piyasaChart from '../assets/projects/piyasa-chart.jpg';
 import piyasaAssistant from '../assets/projects/piyasa-assistant.jpg';
 import piyasaScenarios from '../assets/projects/piyasa-scenarios.jpg';
@@ -321,7 +325,12 @@ export const projects: Project[] = [
       { tr: 'PostGIS ile coğrafi veriler üzerinde rota, irtifa ve bölge analizi gerçekleştirdim.', en: 'Performed route, altitude and region analysis on spatial data with PostGIS.' },
       { tr: 'Leaflet ve OpenWeatherMap API ile harita tabanlı takip ve anlık hava durumu entegrasyonu kurdum.', en: 'Integrated map-based tracking and live weather with Leaflet and the OpenWeatherMap API.' },
     ],
-    motif: 'route',
+    cover: { src: ucusDashboard, kind: 'ui', alt: { tr: 'Uçuş Seyir Defteri ana paneli: araç tanım, form yönetimi, FR.19 formu, harita, uçuş kayıtları ve hava durumu modülleri', en: 'Flight Logbook dashboard: aircraft, forms, FR.19 permit form, map, flight records and weather modules' } },
+    gallery: [
+      { src: ucusMap, kind: 'ui', alt: { tr: 'Bursa haritası üzerinde uçuş filtreleriyle harita görünümü', en: 'Map view of Bursa with flight filters' } },
+      { src: ucusFr19, kind: 'ui', alt: { tr: 'FR.19 İHA uçuş izni talep formu', en: 'FR.19 UAV flight permit request form' } },
+      { src: ucusUavForm, kind: 'ui', alt: { tr: 'İHA ekleme formu: temel bilgiler ve SHGM kayıt alanları', en: 'Add-UAV form: basic details and SHGM registration fields' } },
+    ],
     links: [],
   },
   {
