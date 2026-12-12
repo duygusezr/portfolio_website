@@ -7,9 +7,9 @@ const { lang } = Astro.props;
 const s = ui[lang].toolbox;
 ---
 
-<section class="section toolbox" id="toolbox" aria-labelledby="tool-title">
+<section class="section toolbox" aria-labelledby="tool-title">
   <div class="wrap">
-    <header class="section-head section-head--center">
+    <header class="section-head section-head--center" id="toolbox">
       <p class="kicker" data-reveal>{s.kicker}</p>
       <h2 id="tool-title" class="display" data-reveal>{s.title} <em>{s.titleEm}</em></h2>
     </header>

@@ -8,9 +8,9 @@ const { lang } = Astro.props;
 const s = ui[lang].focus;
 ---
 
-<section class="section focus" id="focus" aria-labelledby="focus-title">
+<section class="section focus" aria-labelledby="focus-title">
   <div class="wrap">
-    <header class="section-head section-head--center">
+    <header class="section-head section-head--center" id="focus">
       <p class="kicker" data-reveal>{s.kicker}</p>
       <h2 id="focus-title" class="display" data-reveal>{s.title} <em>{s.titleEm}</em></h2>
       <p class="lead" data-reveal>{s.lead}</p>

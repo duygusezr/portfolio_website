@@ -14,9 +14,9 @@ const catLabel = (id: string) => t(categories.find((c) => c.id === id)!.label, l
 const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstation: 'arrow-ne', sketchfab: 'cube' } as const;
 ---
 
-<section class="section work" id="work" aria-labelledby="work-title">
+<section class="section work" aria-labelledby="work-title">
   <div class="wrap">
-    <header class="section-head section-head--center">
+    <header class="section-head section-head--center" id="work">
       <p class="kicker" data-reveal>{s.kicker}</p>
       <h2 id="work-title" class="display" data-reveal>{s.title} <em>{s.titleEm}</em></h2>
       <div class="filters" role="group" aria-label={s.filterLabel} data-reveal data-filters>
@@ -90,7 +90,7 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
 </section>
 
 <style>
-  .work { padding-top: clamp(5.625rem, 12vw, 10.625rem); }
+  .work { padding-top: clamp(6.25rem, 12vw, 10.625rem); }
   .filters {
     display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; padding: 0.3125rem; margin-top: 0.5rem;
     border-radius: 1.75rem; background: var(--glass-strong); border: 1px solid var(--glass-border);

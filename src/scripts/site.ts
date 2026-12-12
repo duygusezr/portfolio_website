@@ -7,19 +7,35 @@ const header = document.querySelector<HTMLElement>('[data-header]');
 if (header) {
   let lastY = window.scrollY;
   let ticking = false;
+  // While a menu link (or a #section URL on load) scrolls the page, keep the header in view
+  let pinned = location.hash.length > 1;
+  let pinTimer = 0;
+  const unpinAfter = (ms: number) => {
+    clearTimeout(pinTimer);
+    pinTimer = window.setTimeout(() => { pinned = false; lastY = window.scrollY; }, ms);
+  };
   const update = () => {
     const y = window.scrollY;
     header.classList.toggle('is-scrolled', y > 24);
     header.classList.toggle('on-blue', y <= 24);
     const menuOpen = document.documentElement.classList.contains('menu-open');
-    header.classList.toggle('is-hidden', !menuOpen && y > 400 && y > lastY + 4);
-    if (y < lastY - 4 || y < 400) header.classList.remove('is-hidden');
+    if (pinned || menuOpen || y < 400 || y < lastY - 4) header.classList.remove('is-hidden');
+    else if (y > lastY + 4) header.classList.add('is-hidden');
     lastY = y;
     ticking = false;
   };
   window.addEventListener('scroll', () => {
+    if (pinned) unpinAfter(250);
     if (!ticking) { requestAnimationFrame(update); ticking = true; }
   }, { passive: true });
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+    if (!a || a.pathname !== location.pathname || a.hash.length < 2) return;
+    pinned = true;
+    header.classList.remove('is-hidden');
+    unpinAfter(400);
+  });
+  if (pinned) unpinAfter(1200);
   update();
   // Keep header visible when keyboard focus moves into it
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
@@ -27,15 +43,21 @@ if (header) {
 
 /* ---------- Scroll spy for the glass nav ---------- */
 const spyLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy]'));
-const spyTargets = spyLinks.map((a) => document.getElementById(a.dataset.spy!)).filter(Boolean) as HTMLElement[];
-if (spyTargets.length && 'IntersectionObserver' in window) {
+// The #ids sit on each section's heading block (so links land on the heading); watch the whole section
+const spySections = new Map<Element, string>();
+for (const a of spyLinks) {
+  const anchor = document.getElementById(a.dataset.spy!);
+  if (anchor) spySections.set(anchor.closest('section') ?? anchor, a.dataset.spy!);
+}
+if (spySections.size && 'IntersectionObserver' in window) {
   const spy = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
-      spyLinks.forEach((a) => a.setAttribute('aria-current', String(a.dataset.spy === e.target.id)));
+      const id = spySections.get(e.target);
+      spyLinks.forEach((a) => a.setAttribute('aria-current', String(a.dataset.spy === id)));
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
-  spyTargets.forEach((t) => spy.observe(t));
+  spySections.forEach((_, section) => spy.observe(section));
 }
 
 /* ---------- Mobile menu (focus-trapped dialog) ---------- */
@@ -96,7 +118,7 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 const filterGroup = document.querySelector<HTMLElement>('[data-filters]');
 if (filterGroup) {
   const buttons = Array.from(filterGroup.querySelectorAll<HTMLButtonElement>('[data-filter]'));
-  const items = Array.from(document.querySelectorAll<HTMLElement>('#work [data-cats]'));
+  const items = Array.from((document.getElementById('work')?.closest('section') ?? document).querySelectorAll<HTMLElement>('[data-cats]'));
   const status = document.querySelector<HTMLElement>('[data-filter-status]');
   const isTr = document.documentElement.lang === 'tr';
   const moreHead = document.querySelector<HTMLElement>('[data-more-head]');
