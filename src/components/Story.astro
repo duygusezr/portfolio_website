@@ -47,10 +47,12 @@ const s = ui[lang];
               <h3>{t(e.role, lang)}</h3>
               <p class="org">{e.org}</p>
             </div>
-            <div class="what">
-              <ul>{e.points.map((pt) => <li>{t(pt, lang)}</li>)}</ul>
-              <p class="tags mono">{e.tags.join(' · ')}</p>
-            </div>
+            {(e.points.length > 0 || e.tags.length > 0) && (
+              <div class="what">
+                {e.points.length > 0 && <ul>{e.points.map((pt) => <li>{t(pt, lang)}</li>)}</ul>}
+                {e.tags.length > 0 && <p class="tags mono">{e.tags.join(' · ')}</p>}
+              </div>
+            )}
           </li>
         ))}
       </ol>

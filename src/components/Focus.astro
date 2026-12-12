@@ -22,13 +22,13 @@ const s = ui[lang].focus;
           <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="name display">{t(d.name, lang)}</h3>
           <p class="blurb">{t(d.blurb, lang)}</p>
-          <ul class="rel" aria-label={`${s.related}: ${t(d.name, lang)}`}>
+          {(d.projects.length > 0 || (d.evidence?.length ?? 0) > 0) && <ul class="rel" aria-label={`${s.related}: ${t(d.name, lang)}`}>
             {d.projects.map((slug) => {
               const p = getProject(slug)!;
               return <li><a class="chip" href={routes.project(lang, slug)}>{t(p.name, lang)}</a></li>;
             })}
             {d.evidence?.map((e) => <li><span class="chip chip--fact">{t(e, lang)}</span></li>)}
-          </ul>
+          </ul>}
         </li>
       ))}
     </ol>

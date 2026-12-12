@@ -31,7 +31,7 @@ export const experience: Experience[] = [
     start: { tr: 'Kas 2026', en: 'Nov 2026' },
     current: true,
     points: [],
-    tags: ['Flutter', 'VR', 'Unity'],
+    tags: [],
   },
   {
     org: 'TREX',
