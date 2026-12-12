@@ -56,7 +56,7 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
             </div>
             <a class="stage-media scroll-zoom" href={routes.project(lang, p.slug)} tabindex="-1" aria-hidden="true">
               <span class="halo" aria-hidden="true"></span>
-              <ProjectCover project={p} lang={lang} sizes="(max-width: 860px) 100vw, 1100px" eager={i === 0} />
+              <ProjectCover project={p} lang={lang} sizes="(max-width: 860px) 100vw, (max-width: 1920px) 1100px, 58vw" eager={i === 0} />
             </a>
             <ul class="stack" data-reveal>{p.stack.slice(0, 6).map((x) => <li>{x}</li>)}</ul>
           </li>
@@ -81,7 +81,7 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
               <p class="tile-short">{t(p.short, lang)}</p>
               <span class="tile-cta">{s.view} <Icon name="arrow-ne" size={14} /></span>
             </div>
-            <ProjectCover project={p} lang={lang} sizes="(max-width: 900px) 100vw, 640px" />
+            <ProjectCover project={p} lang={lang} sizes="(max-width: 900px) 100vw, (max-width: 1920px) 640px, 34vw" />
           </a>
         </li>
       ))}
@@ -90,15 +90,15 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
 </section>
 
 <style>
-  .work { padding-top: clamp(90px, 12vw, 170px); }
+  .work { padding-top: clamp(5.625rem, 12vw, 10.625rem); }
   .filters {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px; margin-top: 8px;
-    border-radius: 28px; background: var(--glass-strong); border: 1px solid var(--glass-border);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; padding: 0.3125rem; margin-top: 0.5rem;
+    border-radius: 1.75rem; background: var(--glass-strong); border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
     backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
   }
   .filter {
-    height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+    height: 2.5rem; padding: 0 1rem; border-radius: 62.4375rem; cursor: pointer;
     border: 0; background: transparent; color: var(--fg-2);
     font-size: 0.9rem; transition: background 0.35s var(--ease-out), color 0.3s, box-shadow 0.35s;
   }
@@ -109,11 +109,11 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
   [hidden] { display: none !important; }
 
   /* ---------- Featured: centred product stages ---------- */
-  .showcase { display: grid; gap: clamp(20px, 2.4vw, 32px); margin-top: clamp(40px, 6vw, 80px); }
+  .showcase { display: grid; gap: clamp(1.25rem, 2.4vw, 2rem); margin-top: clamp(2.5rem, 6vw, 5rem); }
   .stage {
     position: relative;
     display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding: clamp(48px, 7vw, 104px) clamp(18px, 5vw, 80px) clamp(28px, 4vw, 56px);
+    padding: clamp(3rem, 7vw, 6.5rem) clamp(1.125rem, 5vw, 5rem) clamp(1.75rem, 4vw, 3.5rem);
     border-radius: var(--radius-xl);
     overflow: hidden;
     isolation: isolate;
@@ -130,31 +130,31 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
       radial-gradient(40% 40% at 92% 6%, rgb(216 57 149 / 0.14), transparent 70%),
       linear-gradient(180deg, color-mix(in srgb, var(--blue) 7%, var(--white)), var(--white));
   }
-  .stage-copy { display: flex; flex-direction: column; align-items: center; max-width: 760px; }
-  .meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px; color: var(--fg-3); font-size: 0.68rem; margin-bottom: 18px; }
+  .stage-copy { display: flex; flex-direction: column; align-items: center; max-width: 47.5rem; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.375rem 1rem; color: var(--fg-3); font-size: 0.68rem; margin-bottom: 1.125rem; }
   .num {
-    display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding-inline: 8px; border-radius: 999px;
+    display: inline-grid; place-items: center; min-width: 1.875rem; height: 1.375rem; padding-inline: 0.5rem; border-radius: 62.4375rem;
     background: var(--pink); color: var(--white);
   }
-  .stage-title { font-size: var(--step-4); line-height: 1; margin-bottom: 18px; text-wrap: balance; }
+  .stage-title { font-size: var(--step-4); line-height: 1; margin-bottom: 1.125rem; text-wrap: balance; }
   .badge {
-    display: inline-flex; align-items: center; height: 28px; padding: 0 12px; margin-bottom: 18px;
-    border-radius: 999px; background: var(--pink); color: var(--white); font-size: 0.68rem; box-shadow: var(--pink-glow);
+    display: inline-flex; align-items: center; height: 1.75rem; padding: 0 0.75rem; margin-bottom: 1.125rem;
+    border-radius: 62.4375rem; background: var(--pink); color: var(--white); font-size: 0.68rem; box-shadow: var(--pink-glow);
   }
-  .stage-short { color: var(--fg-2); font-size: var(--step-1); line-height: 1.45; max-width: 40ch; margin-bottom: 26px; text-wrap: balance; }
-  .stage-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .stage-short { color: var(--fg-2); font-size: var(--step-1); line-height: 1.45; max-width: 40ch; margin-bottom: 1.625rem; text-wrap: balance; }
+  .stage-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.625rem; }
 
   .stage-media {
     position: relative; display: block;
-    width: min(100%, 1100px);
-    margin-top: clamp(36px, 5vw, 64px);
+    width: min(100%, 68.75rem);
+    margin-top: clamp(2.25rem, 5vw, 4rem);
     border-radius: var(--radius-l);
     transform-origin: 50% 80%;
   }
   .stage-media :global(.cover) {
     aspect-ratio: 16 / 9;
     border-radius: var(--radius-l);
-    box-shadow: 0 50px 100px -40px rgb(216 57 149 / 0.55), 0 30px 60px -30px rgb(5 147 198 / 0.5);
+    box-shadow: 0 3.125rem 6.25rem -2.5rem rgb(216 57 149 / 0.55), 0 1.875rem 3.75rem -1.875rem rgb(5 147 198 / 0.5);
     transition: transform 1s var(--ease-out), box-shadow 1s var(--ease-out);
   }
   .stage-media :global(.cover--ui) { --fw: 80cqw; --fh: 86cqh; }
@@ -162,24 +162,24 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
     position: absolute; z-index: -1; left: 10%; right: 10%; top: 12%; bottom: -6%;
     border-radius: 50%;
     background: radial-gradient(closest-side, rgb(216 57 149 / 0.55), transparent);
-    filter: blur(40px);
+    filter: blur(2.5rem);
   }
   .stage--blue .halo { background: radial-gradient(closest-side, rgb(5 147 198 / 0.5), rgb(216 57 149 / 0.25) 60%, transparent); }
-  .stage-media:hover :global(.cover) { transform: translateY(-6px); box-shadow: 0 60px 110px -40px rgb(216 57 149 / 0.7), 0 30px 60px -30px rgb(5 147 198 / 0.55); }
+  .stage-media:hover :global(.cover) { transform: translateY(-0.375rem); box-shadow: 0 3.75rem 6.875rem -2.5rem rgb(216 57 149 / 0.7), 0 1.875rem 3.75rem -1.875rem rgb(5 147 198 / 0.55); }
 
-  .stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: clamp(24px, 3vw, 36px); }
+  .stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
   .stack li {
-    font-family: var(--font-mono); font-size: 0.7rem; color: var(--fg-2); padding: 5px 12px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 0.7rem; color: var(--fg-2); padding: 0.3125rem 0.75rem; border-radius: 62.4375rem;
     background: rgb(252 255 255 / 0.7); border: 1px solid rgb(216 57 149 / 0.18);
   }
 
   /* ---------- More work: centred product tiles ---------- */
-  .more-head { margin: clamp(80px, 10vw, 140px) 0 clamp(28px, 4vw, 48px); }
+  .more-head { margin: clamp(5rem, 10vw, 8.75rem) 0 clamp(1.75rem, 4vw, 3rem); }
   .more-head h3 { font-size: var(--step-4); }
-  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
   .tile a {
     display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%;
-    padding: clamp(32px, 4vw, 52px) clamp(18px, 3vw, 40px) clamp(18px, 2.4vw, 28px);
+    padding: clamp(2rem, 4vw, 3.25rem) clamp(1.125rem, 3vw, 2.5rem) clamp(1.125rem, 2.4vw, 1.75rem);
     border-radius: var(--radius-xl);
     overflow: hidden;
     transition: box-shadow 0.7s var(--ease-out);
@@ -195,13 +195,13 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
       radial-gradient(50% 40% at 100% 0%, rgb(216 57 149 / 0.12), transparent 70%),
       linear-gradient(180deg, color-mix(in srgb, var(--blue) 6%, var(--white)), var(--white));
   }
-  .tile a:hover { box-shadow: 0 40px 80px -40px rgb(216 57 149 / 0.55); }
-  .tile-copy { display: flex; flex-direction: column; align-items: center; max-width: 46ch; margin-bottom: clamp(22px, 3vw, 34px); }
-  .tile .meta { margin-bottom: 10px; }
-  .tile-title { font-weight: 400; letter-spacing: -0.035em; font-size: var(--step-2); line-height: 1.08; margin-bottom: 10px; text-wrap: balance; }
-  .tile-short { color: var(--fg-2); font-size: 0.95rem; line-height: 1.55; margin-bottom: 16px; text-wrap: balance; }
+  .tile a:hover { box-shadow: 0 2.5rem 5rem -2.5rem rgb(216 57 149 / 0.55); }
+  .tile-copy { display: flex; flex-direction: column; align-items: center; max-width: 46ch; margin-bottom: clamp(1.375rem, 3vw, 2.125rem); }
+  .tile .meta { margin-bottom: 0.625rem; }
+  .tile-title { font-weight: 400; letter-spacing: -0.035em; font-size: var(--step-2); line-height: 1.08; margin-bottom: 0.625rem; text-wrap: balance; }
+  .tile-short { color: var(--fg-2); font-size: 0.95rem; line-height: 1.55; margin-bottom: 1rem; text-wrap: balance; }
   .tile-cta {
-    display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 0.5rem; height: 2.25rem; padding: 0 1rem; border-radius: 62.4375rem;
     background: var(--pink-soft); color: var(--fg); font-size: 0.88rem; font-weight: 500;
     transition: background 0.35s, color 0.35s, box-shadow 0.35s;
   }
@@ -209,15 +209,15 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
   .tile :global(.cover) {
     width: 100%; margin-top: auto; aspect-ratio: 16 / 9;
     border-radius: var(--radius-l);
-    box-shadow: 0 30px 60px -34px rgb(5 147 198 / 0.6);
+    box-shadow: 0 1.875rem 3.75rem -2.125rem rgb(5 147 198 / 0.6);
     transition: transform 0.9s var(--ease-out);
   }
-  .tile a:hover :global(.cover) { transform: translateY(-6px) scale(1.01); }
+  .tile a:hover :global(.cover) { transform: translateY(-0.375rem) scale(1.01); }
 
   @media (max-width: 900px) { .tiles { grid-template-columns: 1fr; } }
   @media (max-width: 560px) {
-    .filter { height: 36px; padding: 0 12px; font-size: 0.84rem; }
-    .stage { padding-inline: 14px; }
+    .filter { height: 2.25rem; padding: 0 0.75rem; font-size: 0.84rem; }
+    .stage { padding-inline: 0.875rem; }
     .stage-media :global(.cover--ui) { --fw: 90cqw; --fh: 88cqh; }
   }
 </style>

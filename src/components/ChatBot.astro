@@ -85,51 +85,51 @@ const config = { answers, keywords, typing: s.typing };
 </div>
 
 <style>
-  .chat { position: fixed; right: clamp(14px, 2.4vw, 28px); bottom: clamp(14px, 2.4vw, 28px); z-index: 40; }
+  .chat { position: fixed; right: clamp(0.875rem, 2.4vw, 1.75rem); bottom: clamp(0.875rem, 2.4vw, 1.75rem); z-index: 40; }
   .toggle {
-    width: 56px; height: 56px; border-radius: 50%; cursor: pointer;
+    width: 3.5rem; height: 3.5rem; border-radius: 50%; cursor: pointer;
     display: grid; place-items: center;
     background: radial-gradient(70% 70% at 80% 85%, rgb(216 57 149 / 0.75), transparent 70%), var(--blue); color: var(--white);
     border: 1px solid rgb(252 255 255 / 0.6);
-    box-shadow: 0 1px 0 rgb(252 255 255 / 0.5) inset, 0 14px 30px -10px rgb(5 147 198 / 0.8);
+    box-shadow: 0 1px 0 rgb(252 255 255 / 0.5) inset, 0 0.875rem 1.875rem -0.625rem rgb(5 147 198 / 0.8);
     transition: transform 0.35s var(--ease-out), box-shadow 0.3s;
   }
-  @media (max-width: 560px) { .toggle { width: 50px; height: 50px; } .panel { bottom: 62px; } }
-  .toggle:hover { transform: scale(1.06); box-shadow: 0 1px 0 rgb(252 255 255 / 0.5) inset, 0 18px 40px -10px rgb(216 57 149 / 0.7); }
+  @media (max-width: 560px) { .toggle { width: 3.125rem; height: 3.125rem; } .panel { bottom: 3.875rem; } }
+  .toggle:hover { transform: scale(1.06); box-shadow: 0 1px 0 rgb(252 255 255 / 0.5) inset, 0 1.125rem 2.5rem -0.625rem rgb(216 57 149 / 0.7); }
   .toggle[aria-expanded='true'] { transform: rotate(-8deg); }
   .panel {
-    position: absolute; right: 0; bottom: 70px;
-    width: min(380px, calc(100vw - 28px));
-    height: min(540px, calc(100svh - 120px));
+    position: absolute; right: 0; bottom: 4.375rem;
+    width: min(23.75rem, calc(100vw - 1.75rem));
+    height: min(33.75rem, calc(100svh - 7.5rem));
     display: flex; flex-direction: column;
     background: rgb(252 255 255 / 0.94);
     backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
     border: 1px solid var(--white); border-radius: var(--radius-l);
-    box-shadow: 0 1px 0 var(--white) inset, 0 40px 80px -24px rgb(5 147 198 / 0.55);
+    box-shadow: 0 1px 0 var(--white) inset, 0 2.5rem 5rem -1.5rem rgb(5 147 198 / 0.55);
     overflow: hidden;
     transform-origin: bottom right;
     animation: pop 0.4s var(--ease-out);
   }
   .panel[hidden] { display: none; }
-  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(6px); } }
+  @keyframes pop { from { opacity: 0; transform: translateY(0.625rem) scale(0.97); filter: blur(0.375rem); } }
   header {
-    display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; color: var(--white);
+    display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.125rem; color: var(--white);
     background: radial-gradient(60% 140% at 90% 0%, rgb(216 57 149 / 0.7), transparent 70%), var(--blue);
   }
   .title { font-weight: 400; letter-spacing: -0.03em; font-size: 1.3rem; line-height: 1; }
-  .sub { color: rgb(252 255 255 / 0.9); font-size: 0.64rem; margin-top: 5px; }
-  .close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgb(252 255 255 / 0.4); background: rgb(252 255 255 / 0.15); color: var(--white); cursor: pointer; display: grid; place-items: center; }
-  .log { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
-  .log :global(.msg) { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 0.92rem; line-height: 1.45; }
-  .log :global(.bot) { background: var(--white); border: 1px solid var(--line); border-bottom-left-radius: 4px; align-self: flex-start; }
+  .sub { color: rgb(252 255 255 / 0.9); font-size: 0.64rem; margin-top: 0.3125rem; }
+  .close { width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid rgb(252 255 255 / 0.4); background: rgb(252 255 255 / 0.15); color: var(--white); cursor: pointer; display: grid; place-items: center; }
+  .log { flex: 1; overflow-y: auto; padding: 1.125rem; display: flex; flex-direction: column; gap: 0.625rem; overscroll-behavior: contain; }
+  .log :global(.msg) { max-width: 85%; padding: 0.625rem 0.875rem; border-radius: 1rem; font-size: 0.92rem; line-height: 1.45; }
+  .log :global(.bot) { background: var(--white); border: 1px solid var(--line); border-bottom-left-radius: 0.25rem; align-self: flex-start; }
   .log :global(.bot a) { color: var(--fg); text-decoration: underline; }
-  .log :global(.user) { background: var(--bg-3); color: var(--fg); border-bottom-right-radius: 4px; align-self: flex-end; }
+  .log :global(.user) { background: var(--bg-3); color: var(--fg); border-bottom-right-radius: 0.25rem; align-self: flex-end; }
   .log :global(.typing) { color: var(--fg-3); font-style: italic; }
-  .suggest { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 18px 12px; }
-  .suggest button { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--white); color: var(--fg-2); font-size: 0.8rem; cursor: pointer; }
+  .suggest { display: flex; gap: 0.375rem; flex-wrap: wrap; padding: 0 1.125rem 0.75rem; }
+  .suggest button { height: 1.875rem; padding: 0 0.75rem; border-radius: 62.4375rem; border: 1px solid var(--line-strong); background: var(--white); color: var(--fg-2); font-size: 0.8rem; cursor: pointer; }
   .suggest button:hover { color: var(--white); border-color: var(--blue); background: var(--blue); }
-  .input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
-  .input input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--white); font-size: 16px; }
-  .input input:focus-visible { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgb(5 147 198 / 0.2); }
-  .input button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--pink); color: var(--white); cursor: pointer; display: grid; place-items: center; }
+  .input { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid var(--line); }
+  .input input { flex: 1; min-width: 0; height: 2.75rem; padding: 0 0.875rem; border-radius: 62.4375rem; border: 1px solid var(--line-strong); background: var(--white); font-size: 1rem; }
+  .input input:focus-visible { outline: none; border-color: var(--blue); box-shadow: 0 0 0 0.1875rem rgb(5 147 198 / 0.2); }
+  .input button { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: var(--pink); color: var(--white); cursor: pointer; display: grid; place-items: center; }
 </style>
