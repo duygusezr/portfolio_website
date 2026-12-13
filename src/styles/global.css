@@ -35,6 +35,8 @@
   --glass-border: rgb(252 255 255 / 0.85);
   --glass-shadow: 0 1px 0 rgb(252 255 255 / 0.9) inset, 0 1.125rem 3.125rem -1.125rem rgb(216 57 149 / 0.22), 0 0.625rem 1.875rem -1.125rem rgb(5 147 198 / 0.3);
   --blur: blur(1.125rem) saturate(1.6);
+  /* Opaque stand-in for --glass when the OS asks for less transparency */
+  --glass-solid: var(--bg-2);
 
   --radius-s: 0.625rem;
   --radius: 1.375rem;
@@ -70,6 +72,7 @@
   --glass-strong: rgb(252 255 255 / 0.2);
   --glass-border: rgb(252 255 255 / 0.32);
   --glass-shadow: 0 1px 0 rgb(252 255 255 / 0.25) inset, 0 1.25rem 3.125rem -1.25rem rgb(0 0 0 / 0.28);
+  --glass-solid: color-mix(in srgb, var(--white) 12%, var(--blue));
   --accent-text: var(--white);
   color: var(--fg);
   color-scheme: dark;
@@ -462,5 +465,5 @@ html.vt-soft::view-transition-new(root) { animation: 0.4s cubic-bezier(0.22, 1, 
   .js [data-reveal] { opacity: 1; transform: none; filter: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .glass, .btn--glass { background: var(--bg-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .glass, .btn--glass { background: var(--glass-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
