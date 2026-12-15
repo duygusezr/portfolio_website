@@ -24,7 +24,6 @@ const s = ui[lang];
           <div><dt class="mono">{s.about.languages}</dt><dd>{s.about.languagesValue}</dd></div>
           {education[0].gpa && <div><dt class="mono">{s.about.gpa}</dt><dd>{education[0].gpa}</dd></div>}
         </dl>
-        <a class="btn" href={routes.cv(lang)} target="_blank" rel="noopener"><Icon name="download" /> {s.cvLong}</a>
       </div>
     </div>
   </section>
@@ -114,7 +113,6 @@ const s = ui[lang];
   .about-grid > .kicker { grid-column: 1 / -1; margin-bottom: 1.125rem; }
   .statement { grid-column: 1 / span 7; font-size: var(--step-4); line-height: 1; text-wrap: balance; }
   .about-body { grid-column: 9 / -1; display: grid; gap: 1.125rem; align-content: start; color: var(--fg-2); }
-  .about-body .btn { justify-self: start; margin-top: 0.375rem; background: var(--glass-strong); }
   .facts { display: grid; gap: 0.75rem; margin: 0.375rem 0 0; padding-top: 1.125rem; border-top: 1px solid var(--line); }
   .facts div { display: flex; justify-content: space-between; gap: 1rem; }
   .facts dt { color: var(--fg-3); font-size: 0.7rem; padding-top: 0.25rem; }

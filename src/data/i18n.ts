@@ -8,7 +8,6 @@ export const t = (value: L, lang: Lang) => value[lang];
 export const routes = {
   home: (lang: Lang) => (lang === 'tr' ? '/' : '/en/'),
   project: (lang: Lang, slug: string) => (lang === 'tr' ? `/projeler/${slug}/` : `/en/projects/${slug}/`),
-  cv: (lang: Lang) => (lang === 'tr' ? '/assets/CV_TR.pdf' : '/assets/CV_EN.pdf'),
 };
 
 export const ui = {
@@ -20,8 +19,6 @@ export const ui = {
     langSwitch: 'English',
     langSwitchShort: 'EN',
     langSwitchLabel: 'Switch to English',
-    cv: 'CV',
-    cvLong: 'CV’yi indir',
     hero: {
       eyebrow: 'Bilgisayar Mühendisi · Bursa, Türkiye',
       titleA: 'Gerçek, sanal',
@@ -133,8 +130,6 @@ export const ui = {
     langSwitch: 'Türkçe',
     langSwitchShort: 'TR',
     langSwitchLabel: 'Türkçe’ye geç',
-    cv: 'CV',
-    cvLong: 'Download CV',
     hero: {
       eyebrow: 'Computer Engineer · Bursa, Türkiye',
       titleA: 'I build real, virtual',

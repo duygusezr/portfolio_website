@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { ui, t, routes, type Lang } from '../data/i18n';
+import { ui, t, type Lang } from '../data/i18n';
 import { person } from '../data/profile';
 import { projects } from '../data/projects';
 
@@ -33,7 +33,6 @@ const answers = {
   contact: tr
     ? `${person.email} adresinden ya da LinkedIn (duygusezrr) üzerinden ulaşabilirsiniz.`
     : `You can reach her at ${person.email} or on LinkedIn (duygusezrr).`,
-  cv: tr ? `CV’yi buradan indirebilirsiniz: ${routes.cv(lang)}` : `You can download the CV here: ${routes.cv(lang)}`,
   hello: tr
     ? 'Selam! Projeler, deneyim, yetenekler ya da iletişim hakkında sorabilirsiniz.'
     : 'Hello! Ask me about projects, experience, skills or contact details.',
@@ -43,7 +42,6 @@ const answers = {
 };
 const keywords: Record<string, string[]> = {
   contact: ['iletişim', 'ulaş', 'mail', 'e-posta', 'eposta', 'contact', 'reach', 'email', 'linkedin', 'hire', 'işe'],
-  cv: ['cv', 'özgeçmiş', 'resume', 'résumé'],
   award: ['ödül', 'teknofest', 'başarı', 'award', 'finalist', 'prize'],
   experience: ['deneyim', 'tecrübe', 'çalış', 'staj', 'xrealm', 'trex', 'experience', 'work', 'job', 'intern', 'company'],
   ai: ['yapay', 'zeka', 'zekâ', 'ai', 'llm', 'rag', 'nlp', 'agent', 'gpt'],
