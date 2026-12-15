@@ -9,8 +9,10 @@ interface Props {
   sizes?: string;
   eager?: boolean;
   class?: string;
+  /** view-transition-name, so the cover morphs between the list and its case study */
+  vt?: string;
 }
-const { project: p, lang, sizes = '(max-width: 860px) 100vw, 50vw', eager = false, class: cls } = Astro.props;
+const { project: p, lang, sizes = '(max-width: 860px) 100vw, 50vw', eager = false, class: cls, vt } = Astro.props;
 const cover = p.cover;
 const kind = cover?.kind ?? 'scene';
 const widths = [480, 800, 1200, 1600];
@@ -20,7 +22,7 @@ const ratio = cover ? cover.src.width / cover.src.height : 16 / 9;
 const letterbox = cover && kind === 'scene' && Math.abs(ratio - 16 / 9) > 0.02;
 ---
 
-<div class:list={['cover', `cover--${cover ? kind : 'motif'}`, { reeded: !cover || kind === 'ui' }, cls]} style={`--r: ${ratio.toFixed(4)}`}>
+<div class:list={['cover', `cover--${cover ? kind : 'motif'}`, { reeded: !cover || kind === 'ui' }, cls]} style={`--r: ${ratio.toFixed(4)}${vt ? `; view-transition-name: ${vt}` : ''}`}>
   {cover && kind === 'ui' && (
     <div class="frame">
       <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>

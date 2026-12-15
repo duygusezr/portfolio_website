@@ -71,13 +71,13 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
 
     <div class="wrap hero-media hero-in" style="--i:4">
       {p.video?.type === 'file' ? (
-        <div class="player">
+        <div class="player" style={`view-transition-name: cover-${p.slug}`}>
           <video controls playsinline preload="none" poster={posterSrc} aria-label={t(p.title, lang)}>
             <source src={p.video.src} type="video/mp4" />
           </video>
         </div>
       ) : (
-        <ProjectCover project={p} lang={lang} sizes="(max-width: 1400px) 100vw, (max-width: 1920px) 1400px, 73vw" eager class="cover-xl" />
+        <ProjectCover project={p} lang={lang} sizes="(max-width: 1440px) 100vw, 90rem" eager class="cover-xl" vt={`cover-${p.slug}`} />
       )}
     </div>
     </div>
@@ -192,10 +192,8 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
 </Base>
 
 <style>
-  .top { padding: 0.625rem 0.625rem 0; }
+  .top { padding: 0; }
   .panel {
-    max-width: 105rem; margin-inline: auto;
-    border-radius: clamp(1.375rem, 2.6vw, 2.25rem);
     background: var(--blue);
     padding: calc(var(--header-h) + clamp(1.25rem, 4vw, 3rem)) 0 clamp(1.125rem, 3vw, 2.5rem);
   }
@@ -223,18 +221,16 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
   .meta div:has(.badge) { background: var(--pink); border-color: rgb(252 255 255 / 0.4); box-shadow: 0 1rem 2.5rem -0.875rem rgb(216 57 149 / 0.9); }
   .meta div:has(.badge) dt { color: var(--white); }
   @media (max-width: 640px) {
-    .top { padding: 0.375rem 0.375rem 0; }
     .meta div { min-width: 0; flex: 1 1 40%; }
   }
 
-  .hero-media { margin-top: clamp(2.25rem, 5vw, 4rem); max-width: 77.5rem; }
+  .hero-media { margin-top: clamp(2.25rem, 5vw, 4rem); max-width: 90rem; }
   .hero-media :global(.cover-xl) {
-    view-transition-name: cover;
     aspect-ratio: 16 / 9; border-radius: var(--radius-l);
     box-shadow: 0 3.125rem 6.25rem -2.5rem rgb(216 57 149 / 0.75), 0 1.875rem 3.75rem -1.875rem rgb(0 0 0 / 0.3);
   }
   .hero-media :global(.cover-xl.cover--ui) { --fw: 80cqw; --fh: 86cqh; }
-  .player { view-transition-name: cover; border-radius: var(--radius-l); overflow: hidden; background: var(--blue); aspect-ratio: 16 / 9; box-shadow: 0 3.125rem 6.25rem -2.5rem rgb(216 57 149 / 0.75); }
+  .player { border-radius: var(--radius-l); overflow: hidden; background: var(--blue); aspect-ratio: 16 / 9; box-shadow: 0 3.125rem 6.25rem -2.5rem rgb(216 57 149 / 0.75); }
   .player video { width: 100%; height: 100%; object-fit: cover; }
 
   .body {
@@ -302,8 +298,7 @@ const linkIcon = { github: 'github', youtube: 'youtube', itch: 'itch', artstatio
   @media (max-width: 760px) { .media-grid { grid-template-columns: 1fr; } }
 
   .next {
-    display: block; max-width: 105rem; margin: 0 auto 0.625rem; margin-inline: max(0.625rem, calc((100% - 105rem) / 2));
-    border-radius: var(--radius-xl); overflow: hidden;
+    display: block; overflow: hidden;
     background:
       radial-gradient(60% 90% at 50% 120%, rgb(216 57 149 / 0.35), transparent 70%),
       linear-gradient(180deg, color-mix(in srgb, var(--pink) 5%, var(--white)), color-mix(in srgb, var(--pink) 10%, var(--white)));
