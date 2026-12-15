@@ -4,6 +4,7 @@ import type { L } from './i18n';
 import ela1 from '../assets/projects/reservation-assistant-1.png';
 import ela2 from '../assets/projects/reservation-assistant-2.png';
 import teknofest from '../assets/projects/teknofest_new.png';
+import teknofestCert from '../assets/certificates/teknofest-2025-finalist.png';
 import rag from '../assets/projects/rag.png';
 import vr from '../assets/projects/vr.jpg';
 import zombi from '../assets/projects/zombi.png';
@@ -63,6 +64,8 @@ export type Project = {
   highlights?: { value: string; label: L }[];
   cover?: Shot;
   gallery?: Shot[];
+  /** Award or completion certificate shown on the case study. */
+  certificate?: { src: ImageMetadata; alt: L; caption: L };
   video?: { type: 'youtube'; id: string } | { type: 'file'; src: string; poster: ImageMetadata };
   embed?: { type: 'sketchfab'; id: string; title: string };
   links: ProjectLink[];
@@ -226,6 +229,11 @@ export const projects: Project[] = [
       { value: 'Agentic', label: { tr: 'dinamik araç kullanımı ve durum yönetimi', en: 'dynamic tool use and state management' } },
     ],
     cover: { src: teknofest, kind: 'ui', alt: { tr: 'Çağrı merkezi asistanının sohbet arayüzü', en: 'Chat interface of the call-centre assistant' } },
+    certificate: {
+      src: teknofestCert,
+      alt: { tr: 'Duygu Sezer adına düzenlenen TEKNOFEST 2025 finalist sertifikası', en: 'TEKNOFEST 2025 finalist certificate issued to Duygu Sezer' },
+      caption: { tr: '2025 Türkçe Doğal Dil İşleme Yarışması · Senaryo Kategorisi · Finalist', en: '2025 Turkish Natural Language Processing Competition · Scenario Category · Finalist' },
+    },
     links: [],
   },
   {

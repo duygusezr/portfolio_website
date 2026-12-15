@@ -1,11 +1,14 @@
 ---
+import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import { ui, t, routes, type Lang } from '../data/i18n';
 import { experience, education, award, training } from '../data/profile';
+import { projects } from '../data/projects';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = ui[lang];
+const cert = projects.find((p) => p.slug === award.project)?.certificate;
 ---
 
 <div class="paper story">
@@ -67,6 +70,7 @@ const s = ui[lang];
       <div class="bento">
         <a class="tile award on-blue reeded" href={routes.project(lang, award.project)} data-reveal>
           <p class="mono label">{s.recognition.award} · {t(award.date, lang)}</p>
+          {cert && <span class="cert" aria-hidden="true"><Picture src={cert.src} alt="" widths={[320, 640]} sizes="13rem" formats={['avif', 'webp']} fallbackFormat="jpg" loading="lazy" quality={78} /></span>}
           <p class="display big">{t(award.badge, lang)}</p>
           <h3>{t(award.title, lang)}</h3>
           <p class="body">{t(award.body, lang)}</p>
@@ -164,6 +168,8 @@ const s = ui[lang];
     box-shadow: 0 1.875rem 3.75rem -1.875rem rgb(5 147 198 / 0.8);
   }
   .award .label { margin-bottom: auto; }
+  .award .cert { display: block; width: min(13rem, 70%); margin-top: 1.5rem; padding: 0.3125rem; border-radius: 0.75rem; background: var(--white); box-shadow: 0 1rem 2rem -1rem rgb(0 0 0 / 0.45); }
+  .award .cert :global(img) { display: block; width: 100%; height: auto; border-radius: 0.5rem; }
   .award .big { font-size: clamp(3.4rem, 7vw, 6rem); font-weight: 300; letter-spacing: -0.05em; line-height: 0.9; margin: 2.5rem 0 0.875rem; }
   .award h3 { font-weight: 500; font-size: 1.1rem; margin-bottom: 0.625rem; }
   .award .body { color: var(--fg-2); font-size: 0.95rem; }
