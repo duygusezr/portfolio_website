@@ -20,11 +20,11 @@ const en = ui.en.notFound;
 </Base>
 
 <style>
-  .nf-outer { padding: 0; }
-  .panel { background: var(--blue); }
+  .nf-outer { padding: 0.625rem; }
+  .panel { border-radius: clamp(1.375rem, 2.6vw, 2.25rem); background: var(--blue); }
   .n1 { width: 40%; height: 80%; right: 10%; top: 10%; opacity: 0.8; }
   .n2 { width: 16%; height: 40%; right: 20%; top: 20%; opacity: 0.5; }
-  .nf { min-height: 100svh; display: grid; align-content: center; gap: 1.125rem; padding-top: var(--header-h); padding-bottom: 2.5rem; }
+  .nf { min-height: calc(100svh - 1.25rem); display: grid; align-content: center; gap: 1.125rem; padding-top: var(--header-h); padding-bottom: 2.5rem; }
   .code { font-size: clamp(7rem, 26vw, 20rem); line-height: 0.8; }
   h1 { font-size: var(--step-3); max-width: 20ch; }
   .muted { color: var(--fg-2); }

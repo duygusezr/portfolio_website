@@ -43,9 +43,8 @@
   --radius-l: 2rem;
   --radius-xl: clamp(1.75rem, 3.2vw, 2.75rem);
 
-  --pad: clamp(1.125rem, 4.5vw, 6rem);
-  /* Content spans the screen; only very wide displays keep side room */
-  --max: 140rem;
+  --pad: clamp(1.125rem, 4vw, 3.5rem);
+  --max: 87.5rem;
   --header-h: 4.75rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -232,6 +231,8 @@ ul, ol { padding: 0; list-style: none; }
     radial-gradient(60% 40% at 100% 0%, rgb(216 57 149 / 0.12), transparent 70%),
     radial-gradient(50% 35% at 0% 60%, rgb(216 57 149 / 0.1), transparent 70%),
     linear-gradient(180deg, var(--white), color-mix(in srgb, var(--blue) 5%, var(--white)) 18%, color-mix(in srgb, var(--pink) 4%, var(--white)) 60%, var(--white));
+  border-radius: var(--radius-xl);
+  margin-inline: 0.625rem;
   --bg-2: var(--white);
   --paper-2: var(--glass-strong);
   --ink: var(--fg);
